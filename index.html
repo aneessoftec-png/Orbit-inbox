@@ -376,6 +376,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 .cv-s{display:flex;align-items:center;gap:4px;line-height:18px;margin-top:1px}
 .cv-s .stp{background:none;padding:0;margin-left:8px;font-size:12px;color:#344054;gap:5px}
 .cv-h .avw{align-self:center}
+.mini.ai{background:#EEF3FE;color:#1A4FC4}
 
 </style>
 
@@ -452,6 +453,7 @@ html,body{margin:0;background:#E9ECF1}
 <div class="gl">Work queues</div>
 <button class="in {{nv.inbox}}" title="Inbox" onClick="{{go.inbox}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg><span class="lbl">Inbox</span><span class="cnt">{{nc.inbox}}</span></button>
 <button class="in {{nv.pending}}" title="Pending Replies" onClick="{{go.pending}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17l-5-5 5-5"></path><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg><span class="lbl">Pending Replies</span><span class="cnt">{{nc.pending}}</span></button>
+<button class="in {{nv.ai}}" title="AI handling" onClick="{{go.ai}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg><span class="lbl">AI handling</span><span class="cnt">{{nc.ai}}</span></button>
 <button class="in {{nv.tickets}}" title="Tickets" onClick="{{go.tickets}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg><span class="lbl">Tickets</span><span class="cnt">{{nc.tickets}}</span></button>
 <button class="in {{nv.archives}}" title="Archives" onClick="{{go.archives}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg><span class="lbl">Archives</span><span class="cnt">{{nc.archives}}</span></button>
 <div class="gl">Views &amp; productivity</div>
@@ -626,9 +628,9 @@ html,body{margin:0;background:#E9ECF1}
 </div>
 <div class="hact">
 <sc-if value="{{showClaim}}" hint-placeholder-val="{{ false }}"><div class="rel split"><button class="btn sec h30 l" onClick="{{claim}}" title="Assign this conversation to yourself"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Claim</button><button class="btn sec h30 r" aria-label="Assign to someone else" title="Assign to someone else" onClick="{{toggleAssign}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-<sc-if value="{{asOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="min-width:210px"><div class="mh">Assign to</div><sc-for list="{{asOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini">{{o.ini}}</span>{{o.label}}<span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><sc-if value="{{canUnassign}}" hint-placeholder-val="{{ false }}"><div class="msep"></div><button class="mi2" onClick="{{unassign}}">Unassign</button></sc-if></div></sc-if></div></sc-if>
+<sc-if value="{{asOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="min-width:250px"><div class="mh">Assign to a person</div><sc-for list="{{asOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini">{{o.ini}}</span>{{o.label}}<span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><div class="mh">AI agents</div><sc-for list="{{aiOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg></span><span><span>{{o.label}}</span><span class="ds">{{o.desc}}</span></span><span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><sc-if value="{{canUnassign}}" hint-placeholder-val="{{ false }}"><div class="msep"></div><button class="mi2" onClick="{{unassign}}">Unassign</button></sc-if></div></sc-if></div></sc-if>
 <sc-if value="{{showAssignDd}}" hint-placeholder-val="{{ true }}"><div class="rel"><button class="dd" onClick="{{toggleAssign}}" aria-label="Assignee: {{assignLabel}}"><span class="mini {{whoUn}}">{{whoIni}}</span>{{assignLabel}}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-<sc-if value="{{asOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="min-width:210px"><div class="mh">Assign to</div><sc-for list="{{asOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini">{{o.ini}}</span>{{o.label}}<span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><sc-if value="{{canUnassign}}" hint-placeholder-val="{{ false }}"><div class="msep"></div><button class="mi2" onClick="{{unassign}}">Unassign</button></sc-if></div></sc-if></div></sc-if>
+<sc-if value="{{asOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="min-width:250px"><div class="mh">Assign to a person</div><sc-for list="{{asOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini">{{o.ini}}</span>{{o.label}}<span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><div class="mh">AI agents</div><sc-for list="{{aiOpts}}" as="o"><button class="mi2 {{o.cls}}" onClick="{{o.pick}}"><span class="mini ai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg></span><span><span>{{o.label}}</span><span class="ds">{{o.desc}}</span></span><span class="ck2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button></sc-for><sc-if value="{{canUnassign}}" hint-placeholder-val="{{ false }}"><div class="msep"></div><button class="mi2" onClick="{{unassign}}">Unassign</button></sc-if></div></sc-if></div></sc-if>
 <sc-if value="{{isOpenConv}}" hint-placeholder-val="{{ true }}"><div class="rel split"><button class="btn sec h30 l" onClick="{{resolve}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Close</button><button class="btn sec h30 r" aria-label="More close options" onClick="{{toggleClose}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
 <sc-if value="{{closeOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="min-width:236px">
 <button class="mi2" onClick="{{resolve}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Close conversation</button>
@@ -649,6 +651,7 @@ html,body{margin:0;background:#E9ECF1}
 <button class="mi2" onClick="{{openEscalate}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Escalate…</button>
 <button class="mi2" onClick="{{newTicketConv}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><path d="M13 5v2M13 17v2M13 11v2"></path></svg>Convert to ticket</button>
 <button class="mi2" onClick="{{openSide}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Start side conversation</button>
+<sc-if value="{{showHandBack}}" hint-placeholder-val="{{ false }}"><button class="mi2" onClick="{{handBackAi}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg>Hand back to {{handBackName}}</button></sc-if>
 <button class="mi2" onClick="{{toggleFollow}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>{{followLabel}}</button>
 <button class="mi2" onClick="{{markUnread}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>Mark as unread</button>
 <sc-if value="{{canArchive}}" hint-placeholder-val="{{ false }}"><button class="mi2" onClick="{{archiveConv}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>Archive</button></sc-if>
@@ -658,7 +661,7 @@ html,body{margin:0;background:#E9ECF1}
 </div>
 </div>
 
-<sc-if value="{{aiBar}}" hint-placeholder-val="{{ false }}"><div class="bar2 ai"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A4FC4"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg><span><b>{{botName}} is handling this conversation.</b> It answers from your approved knowledge base and hands off when it needs a person.</span><sc-if value="{{canTakeBot}}" hint-placeholder-val="{{ true }}"><button class="btn sec h28" onClick="{{takeOverBot}}">Take over</button></sc-if></div></sc-if>
+<sc-if value="{{aiBar}}" hint-placeholder-val="{{ false }}"><div class="bar2 ai"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A4FC4"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg><span><b>{{botName}} is handling this conversation.</b> It replies on its own and hands off when it needs a person. <button class="lnk3" onClick="{{openAgentRules}}">Handoff rules</button></span></div></sc-if>
 <sc-if value="{{handoffBar}}" hint-placeholder-val="{{ false }}"><div class="bar2 warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B54708"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg><span><b>{{botName}} asked for a person.</b> The AI agent has paused. Claim it to reply.</span><sc-if value="{{canTakeBot}}" hint-placeholder-val="{{ true }}"><button class="btn pri h28" onClick="{{claimHandoff}}">Claim and reply</button></sc-if></div></sc-if>
 <sc-if value="{{supBar}}" hint-placeholder-val="{{ false }}"><div class="bar2 sup"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#5925DC"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg><span class="nw"><b>{{assignLabel}}</b> is handling this.<sc-if value="{{watching}}" hint-placeholder-val="{{ false }}"> <span class="live"><i></i>Watching silently</span></sc-if><sc-if value="{{bargedIn}}" hint-placeholder-val="{{ false }}"> <span class="live">You joined</span></sc-if></span>
 <button class="btn ghost h28" onClick="{{toggleWatch}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{watchLabel}}</button><button class="btn ghost h28" onClick="{{whisperMode}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8M16 17H8"></path></svg>Whisper</button><button class="btn ghost h28" onClick="{{barge}}">Barge in</button><button class="btn sec h28" onClick="{{supTakeOver}}">Take over</button></div></sc-if>
@@ -746,6 +749,7 @@ html,body{margin:0;background:#E9ECF1}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{aiLock}}" hint-placeholder-val="{{ false }}"><div class="closed" style="background:#F5F8FF;border-color:#B8CCF8;border-style:solid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A4FC4"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg><div style="flex:1"><div style="font-size:13px;font-weight:600">{{botName}} is replying to this customer</div><div style="font-size:12.5px;color:#4B5563">Take over to reply yourself. The AI stops as soon as you do.</div></div><button class="btn pri" onClick="{{takeOverBot}}">Take over</button></div></sc-if>
 <sc-if value="{{isClosedConv}}" hint-placeholder-val="{{ false }}"><div class="closed"><span style="color:#067647"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div style="flex:1"><div style="font-size:13px;font-weight:600">{{closedText}}</div><div style="font-size:12.5px;color:#6B7280">{{closedSub}}</div></div><button class="btn sec" onClick="{{reopen}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17l-5-5 5-5"></path><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>Reopen</button></div></sc-if>
 <sc-if value="{{isViewerConv}}" hint-placeholder-val="{{ false }}"><div class="closed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#6B7280"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><div style="flex:1"><div style="font-size:13px;font-weight:600">You have view-only access</div><div style="font-size:12.5px;color:#6B7280">Ask an admin for the Agent role to reply or change this conversation.</div></div></div></sc-if>
 </section>
@@ -962,6 +966,13 @@ html,body{margin:0;background:#E9ECF1}
 <div class="mdl-h"><h3>New macro</h3><button class="ib sm" aria-label="Close" onClick="{{closeModal}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
 <div class="mdl-b"><label class="fld">Name<input value="{{form.name}}" onChange="{{onMName}}" placeholder="e.g. Shipping delay apology"></label><label class="fld">Message<textarea value="{{form.mbody}}" onChange="{{onMBody}}" placeholder="Hi {first}, …"></textarea></label><sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{form.err}}</span></sc-if></div>
 <div class="mdl-f"><button class="btn sec" onClick="{{closeModal}}">Cancel</button><button class="btn pri" onClick="{{saveMacro}}">Create macro</button></div>
+</sc-if>
+<sc-if value="{{mAiAssign}}" hint-placeholder-val="{{ false }}">
+<div class="mdl-h"><h3>Let {{aiAssignName}} handle this conversation?</h3><button class="ib sm" aria-label="Close" onClick="{{closeModal}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="mdl-b"><p>{{aiAssignName}} will reply to {{aiAssignCust}} on its own, using your approved knowledge base. No person stays assigned.</p>
+<div style="background:#F7F9FF;border:1px solid #DCE6FD;border-radius:8px;padding:10px 12px"><div style="font-size:12.5px;font-weight:600;color:#111827;margin-bottom:6px">It hands back to a person when</div><sc-for list="{{handoffRules}}" as="r"><div class="act" style="padding:2px 0"><i style="background:#1A62F2"></i><span>{{r.text}}</span></div></sc-for><button class="lnk3" style="margin-top:6px;font-size:12px" onClick="{{openRules2}}">Edit handoff rules in AI Agents</button></div>
+<p style="font-size:12.5px">You can take over at any time, and supervisors can follow it in <b>AI handling</b>.</p></div>
+<div class="mdl-f"><button class="btn sec" onClick="{{closeModal}}">Cancel</button><button class="btn pri" onClick="{{doAssignAI}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#fff"><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 4v4"></path><path d="M9 13v2M15 13v2"></path></svg>Hand to {{aiAssignName}}</button></div>
 </sc-if>
 <sc-if value="{{mEscalate}}" hint-placeholder-val="{{ false }}">
 <div class="mdl-h"><h3>Escalate conversation</h3><button class="ib sm" aria-label="Close" onClick="{{closeModal}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
@@ -1415,6 +1426,8 @@ const NUMBERS = ['+1 218 250 7725', '+44 20 3769 0042', '+971 4 555 0190'];
 const EMAIL_FROM = 'support@orbit-demo.com';
 const TEAMS = ['Billing', 'Engineering', 'Logistics', 'Sales', 'eSIM', 'Support'];
 const BOT = 'Orbit AI agent';
+const AI_AGENTS = [{ name: 'Support AI', desc: 'Orders, delivery and account questions' }, { name: 'Billing AI', desc: 'Invoices, payments and refund policy' }];
+const HANDOFF_RULES = ['The customer asks for a person', 'A refund, cancellation or legal issue comes up', 'The tone turns angry or frustrated', 'It can’t find an answer in the knowledge base'];
 
 function M(k, text, t, by) { return { k: k, text: text, t: t, by: by || '' }; }
 function MT(k, text, orig, t, by) { const m = M(k, text, t, by); m.orig = orig; return m; }
@@ -1565,6 +1578,7 @@ function seedCoaching() {
 }
 
 function lastMsg(c) { for (let i = c.msgs.length - 1; i >= 0; i--) { const m = c.msgs[i]; if (m.k === 'in' || m.k === 'bot' || (m.k === 'out' && m.del !== 'failed' && !m.sched)) return m; } return null; }
+function lastBotName(c) { const b = c.msgs.filter(m => m.k === 'bot').slice(-1)[0]; return c.aiAgent || (b && b.by) || 'Support AI'; }
 function hasFailed(c) { return c.msgs.some(m => m.del === 'failed'); }
 function lastAny(c) { for (let i = c.msgs.length - 1; i >= 0; i--) { const m = c.msgs[i]; if (m.k === 'in' || m.k === 'out' || m.k === 'note' || m.k === 'bot') return m; } return null; }
 function isActive(c) { return c.status === 'open' || c.status === 'pending'; }
@@ -1653,6 +1667,7 @@ class Component extends DCLogic {
       else if (s.f.status) { if (c.status !== s.f.status) return false; }
       else if (!isActive(c)) return false;
       if (s.nav === 'pending' && !isWaiting(c)) return false;
+      if (s.nav === 'ai' && !(c.ai && !c.handoff)) return false;
       if (!ignoreTab) { if (s.tab === 'mine' && c.assignee !== ME) return false; if (s.tab === 'unassigned' && (c.assignee || (c.ai && !c.handoff))) return false; if (s.tab === 'mentions' && !c.mention) return false; }
       if (s.f.channel && c.ch !== s.f.channel) return false;
       if (s.f.assignee) { if (s.f.assignee === 'ai' ? !c.ai : s.f.assignee === 'none' ? (!!c.assignee || c.ai) : c.assignee !== s.f.assignee) return false; }
@@ -1822,7 +1837,20 @@ class Component extends DCLogic {
     this.upd(id, n => { const was = (n.msgs.filter(m => m.k === 'bot').slice(-1)[0] || {}).by || 'AI agent'; n.ai = false; n.handoff = false; n.assignee = ME; this.ev(n, 'Anees took over from ' + was); }, { menu: null });
     this.toast('You took over. The AI agent has stopped replying in this conversation.', { undo: true });
   }
-  handBack(id) { this.takeSnap(); this.upd(id, n => { n.ai = true; n.handoff = false; n.assignee = null; this.ev(n, 'Handed back to Support AI by Anees'); }, { menu: null }); this.toast('Handed back to the AI agent', { undo: true }); }
+  handBack(id, agent) { this.assignAI(id, agent, true); }
+  assignAI(id, agent, back) {
+    this.takeSnap();
+    this.upd(id, n => { n.ai = true; n.handoff = false; n.aiAgent = agent; n.assist = null; n.assignee = null; n.sla = null; this.ev(n, (back ? 'Handed back to ' : 'Assigned to ') + agent + ' by Anees'); }, { menu: null, modal: null });
+    this.toast(agent + ' is now handling this conversation. You can take over at any time.', { undo: true });
+    const c = this.conv(id); const l = lastMsg(c);
+    if (l && l.k === 'in') {
+      setTimeout(() => {
+        const cur = this.conv(id); if (!cur || !cur.ai) return;
+        const txt = (cur.draftAi || ('Hi ' + first(cur.name) + ", thanks for your message. I'm looking into this for you now.")).replace(/^Hi ([^,]+), I'm taking over from our assistant\. /, 'Hi $1, ');
+        this.upd(id, n => { n.msgs.push(M('bot', txt, this.now(), agent)); n.wait = 0; n.sum.actions = n.sum.actions + ' ' + agent + ' replied.'; n.sum.current = agent + ' is handling the conversation.'; });
+      }, 1400);
+    }
+  }
   watch(id) { const w = Object.assign({}, this.state.watch); w[id] = !w[id]; this.setState({ watch: w }); this.toast(w[id] ? 'Watching silently. The agent is not notified.' : 'Stopped watching', { tone: 'info' }); }
   barge(id) {
     const c = this.conv(id);
@@ -1928,7 +1956,7 @@ class Component extends DCLogic {
       roleNote: { agent: '', supervisor: 'Supervisor: open a conversation assigned to a teammate (e.g. Marco Bianchi) to watch, whisper, barge in or take over.', owner: 'Owner: all supervisor controls, plus permanent delete in the ••• menu.', viewer: 'Viewer: read-only. Replies and actions are disabled.' }[s.role], hasRoleNote: s.role !== 'agent', pbarText: s.role === 'agent' ? 'Local demo data. Nothing is sent.' : ({ supervisor: 'Supervisor: open Marco Bianchi or Ivan Petrov to watch, whisper, barge in or take over.', owner: 'Owner: supervisor controls, plus permanent delete in the ••• menu.', viewer: 'Viewer: read-only access.' })[s.role],
       canW: canW, readOnly: !canW, fTag: fTag,
       // list header
-      listTitle: { inbox: 'Inbox', pending: 'Pending Replies', archives: 'Archives' }[s.nav] || 'Inbox', listCount: wsActive ? String(list.length) : '',
+      listTitle: { inbox: 'Inbox', pending: 'Pending Replies', archives: 'Archives', ai: 'AI handling' }[s.nav] || 'Inbox', listCount: wsActive ? String(list.length) : '',
       viewsOpen: isM('views'), toggleViews: toggleMenu('views'), viewsMenu: s.views.map(v => ({ name: v.name, desc: v.desc, pick: () => { this.setState({ nav: 'inbox', tab: v.tab, metric: v.metric, f: Object.assign({}, v.f), q: '', menu: null }); this.toast('View “' + v.name + '” applied'); } })),
       manageViews: () => this.go('views'), exportList: () => this.exportCsv(list), canExport: wsActive && list.length > 0, cantExport: !(wsActive && list.length > 0),
       openNewConv: () => this.setState({ modal: 'newConv', menu: null, form: { ch: 'SMS', to: '', from: NUMBERS[0], body: '' } }), newConvDis: !canW || !wsActive,
@@ -1940,7 +1968,10 @@ class Component extends DCLogic {
       stLabel: sel ? (({ open: 'Open', pending: 'Pending', snoozed: 'Snoozed', resolved: 'Closed', archived: 'Archived' })[sel.status] + (sel.status === 'snoozed' && sel.snoozeUntil ? ' · ' + sel.snoozeUntil : '')) : '',
       stCls: sel ? ({ open: 'st-open', pending: 'st-pend', snoozed: 'st-snz', resolved: 'st-res', archived: 'st-res' })[sel.status] : '',
       showClaim: !!sel && active && canW && !sel.assignee && !(sel.ai && !sel.handoff), claim: () => sel && this.claim(sel.id),
-      showAssign: !!sel && canW, showAssignDd: !!sel && canW && !(active && !sel.assignee && !(sel.ai && !sel.handoff)), assignLabel: sel ? (sel.assignee ? (sel.assignee === ME ? 'You' : sel.assignee) : sel.ai && !sel.handoff ? 'AI agent' : 'Assign') : '',
+      showAssign: !!sel && canW, showAssignDd: !!sel && canW && !(active && !sel.assignee && !(sel.ai && !sel.handoff)), assignLabel: sel ? (sel.assignee ? (sel.assignee === ME ? 'You' : sel.assignee) : sel.ai && !sel.handoff ? (sel.aiAgent || lastBotName(sel)) : 'Assign') : '',
+      aiOpts: sel ? AI_AGENTS.map(a => ({ label: a.name, desc: a.desc, cls: sel.ai && !sel.handoff && (sel.aiAgent || lastBotName(sel)) === a.name ? 'on' : '', pick: () => this.setState({ modal: 'aiAssign', menu: null, form: { conv: sel.id, agent: a.name } }) })) : [],
+      showHandBack: !!sel && active && canW && !sel.ai && sel.msgs.some(m => m.k === 'bot'), handBackName: sel ? lastBotName(sel) : '', handBackAi: () => sel && this.handBack(sel.id, lastBotName(sel)),
+      mAiAssign: s.modal === 'aiAssign', aiAssignName: (s.form || {}).agent || '', aiAssignCust: sel ? first(sel.name) : '', handoffRules: HANDOFF_RULES.map(r => ({ text: r })), doAssignAI: () => { const f0 = this.state.form; this.assignAI(f0.conv, f0.agent); }, openRules2: () => this.toast('Opens AI Agents › ' + ((s.form || {}).agent || 'Support AI') + ' › Handoff rules (outside the Inbox prototype)', { tone: 'info' }),
       isOpenConv: active && canW, isClosedConv: !!sel && !active && canW, isViewerConv: !!sel && !canW,
       closeOpen: isM('close'), toggleClose: toggleMenu('close'), closeArchive: () => sel && this.resolve(sel.id, true),
       pendingLabel: sel && sel.status === 'pending' ? 'Mark as open' : 'Mark as pending', togglePending: () => sel && this.setStatus(sel.id, sel.status === 'pending' ? 'open' : 'pending'),
@@ -1951,13 +1982,14 @@ class Component extends DCLogic {
       canDelete: !!sel && own, openDelete: () => sel && this.setState({ modal: 'delete', menu: null, form: { conv: sel.id, confirm: '', name: sel.name } }),
       // bars
       aiBar: !!sel && active && !!sel.ai && !sel.handoff, handoffBar: !!sel && active && !!sel.handoff,
-      botName: sel ? ((sel.msgs.filter(m => m.k === 'bot').slice(-1)[0] || {}).by || 'Support AI') : '',
+      botName: sel ? (sel.aiAgent || lastBotName(sel)) : '', openAgentRules: () => this.toast('Opens AI Agents › ' + (sel ? sel.aiAgent || lastBotName(sel) : '') + ' › Handoff rules (outside the Inbox prototype)', { tone: 'info' }),
       takeOverBot: () => sel && this.takeOverBot(sel.id), claimHandoff: () => sel && this.takeOverBot(sel.id), canTakeBot: canW,
       supBar: supBar, assistBar: assistBar, assistName: sel ? sel.assist || '' : '', release: () => sel && this.release(sel.id),
       watching: watching, notWatching: !watching, watchLabel: watching ? 'Stop watching' : 'Watch', toggleWatch: () => sel && this.watch(sel.id),
       barge: () => sel && this.barge(sel.id), supTakeOver: () => sel && this.supTakeOver(sel.id), whisperMode: () => sel && this.setDraft(sel.id, { mode: 'whisper' }), bargedIn: !!sel && !!sel.barge,
       // composer
-      showComposer: active && canW, mode: { reply: mode === 'reply' ? 'on' : '', note: mode === 'note' ? 'on' : '', whisper: mode === 'whisper' ? 'on' : '' },
+      showComposer: active && canW && !(sel.ai && !sel.handoff), aiLock: active && canW && !!sel.ai && !sel.handoff,
+      whoIni: sel && sel.ai && !sel.handoff && !sel.assignee ? 'AI' : (sel && sel.assignee ? sel.assignee[0] : '?'), whoUn: sel && sel.ai && !sel.handoff && !sel.assignee ? 'ai' : (sel && !sel.assignee ? 'un' : ''), mode: { reply: mode === 'reply' ? 'on' : '', note: mode === 'note' ? 'on' : '', whisper: mode === 'whisper' ? 'on' : '' },
       cmpCls: mode === 'note' ? 'note' : mode === 'whisper' ? 'whisper' : '', canWhisper: canWhisper, setWhisper: () => sel && this.setDraft(sel.id, { mode: 'whisper' }),
       isReplyMode: mode === 'reply', replyCh: replyCh, viaOpen: isM('via'), toggleVia: toggleMenu('via'), viaOpts: uniq.map(c => ({ label: c, cls: c === replyCh ? 'on' : '', desc: c === (sel && sel.ch) ? 'Current channel' : 'Continue the conversation here', pick: () => { this.setDraft(sel.id, { channel: c }); this.setState({ menu: null }); } })),
       hasViaText: mode !== 'reply', viaText: mode === 'note' ? 'Visible to your team only' : mode === 'whisper' ? 'Only ' + (sel && sel.assignee) + ' can see this' : '',
@@ -1975,7 +2007,7 @@ class Component extends DCLogic {
       slashOpen: isM('slash') && slashList.length > 0, slashList: slashList, mentionOpen: isM('mention') && mentionList.length > 0, mentionList: mentionList,
       onDraft: e => sel && this.onDraftChange(sel.id, e.target.value),
       onKey: e => { if (e.key === 'Escape' && (s.menu === 'slash' || s.menu === 'mention')) { this.setState({ menu: null }); return; } if (e.key === 'Enter' && !e.shiftKey && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); if (s.menu === 'slash' && slashList[0]) { slashList[0].pick(); return; } if (s.menu === 'mention' && mentionList[0]) { mentionList[0].pick(); return; } this.send(); } },
-      hasSugg: active && canW && !!sel && sel.sugg.length > 0,
+      hasSugg: active && canW && !!sel && !(sel.ai && !sel.handoff) && sel.sugg.length > 0,
       aiBannerText: s.aiBusy ? 'Writing a suggestion…' : 'AI suggestion. Edit it freely; nothing is sent until you click ' + (mode === 'note' ? 'Add note' : 'Send') + '.',
       // drawer
       dtabs: dtabs, dt: { profile: s.dtab === 'profile', details: s.dtab === 'details', notes: s.dtab === 'notes', linked: s.dtab === 'linked' },
@@ -2011,14 +2043,14 @@ class Component extends DCLogic {
     const menu = s.menu; const isM = k => menu === k;
     const toggleMenu = k => () => this.setState({ menu: menu === k ? null : k });
     const sel = s.convs.find(c => c.id === s.selId) || null;
-    const isWS = s.nav === 'inbox' || s.nav === 'pending' || s.nav === 'archives';
+    const isWS = s.nav === 'inbox' || s.nav === 'pending' || s.nav === 'archives' || s.nav === 'ai';
 
     // nav
-    const navKeys = ['inbox', 'pending', 'tickets', 'archives', 'views', 'macros', 'wall', 'coach', 'perf', 'settings'];
+    const navKeys = ['inbox', 'pending', 'ai', 'tickets', 'archives', 'views', 'macros', 'wall', 'coach', 'perf', 'settings'];
     const nv = {}, go = {};
     navKeys.forEach(k => { nv[k] = s.nav === k ? 'on' : ''; go[k] = () => this.go(k); });
     const openTk = s.tickets.filter(t => t.status !== 'Solved').length;
-    const nc = wsActive ? { inbox: String(act.length), pending: String(waitingN), tickets: openTk ? String(openTk) : '', archives: String(s.convs.filter(c => c.status === 'resolved').length) } : { inbox: '', pending: '', tickets: '', archives: '' };
+    const nc = wsActive ? { ai: String(act.filter(c => c.ai && !c.handoff).length), inbox: String(act.length), pending: String(waitingN), tickets: openTk ? String(openTk) : '', archives: String(s.convs.filter(c => c.status === 'resolved').length) } : { ai: '', inbox: '', pending: '', tickets: '', archives: '' };
 
     // overview
     let insight = attention.length ? attention.length + (attention.length > 1 ? ' conversations need' : ' conversation needs') + ' attention today.' : 'Nothing needs urgent attention right now.';
@@ -2048,7 +2080,7 @@ class Component extends DCLogic {
         unread: c.unread, showPri: lv !== 'Normal', pri: lv, priCls: lv === 'Urgent' ? 'p-urg' : 'p-high',
         hasSla: w && c.sla != null && c.sla <= 60, slaText: 'SLA ' + fmtMin(c.sla || 0), slaCls: slaRisk(c) ? 'risk' : '',
         hasStatus: c.status !== 'open', statusText: c.status === 'snoozed' ? 'Snoozed · ' + (c.snoozeUntil || '') : c.status === 'resolved' ? 'Closed' : c.status[0].toUpperCase() + c.status.slice(1),
-        who: c.assignee ? (c.assignee === ME ? 'You' : c.assignee) : c.ai ? (c.handoff ? 'Needs a person' : 'AI agent') : 'Unassigned', whoCls: c.assignee ? '' : c.ai && !c.handoff ? 'ai' : 'un',
+        who: c.assignee ? (c.assignee === ME ? 'You' : c.assignee) : c.ai ? (c.handoff ? 'Needs a person' : lastBotName(c)) : 'Unassigned', whoCls: c.assignee ? '' : c.ai && !c.handoff ? 'ai' : 'un',
         showWhy: aiOn && s.nav !== 'archives' && (lv !== 'Normal' || c.ready || needsAttention(c)) && sc.r.length > 0, why: sc.r.slice(0, 2).join(' · '),
         cls: (c.id === s.selId ? 'sel ' : '') + (c.unread ? 'unread ' : ''), pick: () => this.select(c.id)
       };
