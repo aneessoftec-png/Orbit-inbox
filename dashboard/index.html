@@ -23,6 +23,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 .gs-i svg{color:#374151;flex-shrink:0}
 .gs-i:hover{background:#F1F3F7}
 .gs-i.on{background:#E7EBFD;color:#2D3FC0;font-weight:500}.gs-i.on svg{color:#2D3FC0}
+.gs-off{cursor:default}.gs-off:hover{background:none}
 .card{background:#fff;border:1px solid #E5E7EB;border-radius:14px}
 .btn{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap}
 .bp{background:#1A62F2;color:#fff}.bp:hover{background:#1553D4}
@@ -55,24 +56,24 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <nav class="gs-sc">
 <button class="gs-i {{ nav.home }}" onClick="{{ go.home }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span></button>
 <div class="gs-l">Communication</div>
-<button class="gs-i {{ nav.campaigns }}" onClick="{{ go.campaigns }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>Campaigns</span></button>
-<button class="gs-i {{ nav.inbox }}" onClick="{{ go.inbox }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9.5h6.5"></path></svg><span>Customer communication</span><sc-if value="{{ inboxBadge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:11px;font-weight:600;color:#fff;background:#D92D20;border-radius:9px;padding:1px 6px">{{ inboxBadgeText }}</span></sc-if></button>
-<button class="gs-i {{ nav.teamschat }}" onClick="{{ go.teamschat }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg><span>Teams chat</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>Campaigns</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9.5h6.5"></path></svg><span>Customer communication</span><sc-if value="{{ inboxBadge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:11px;font-weight:600;color:#fff;background:#D92D20;border-radius:9px;padding:1px 6px">{{ inboxBadgeText }}</span></sc-if></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg><span>Teams chat</span></button>
 <div class="gs-l">Channels and tools</div>
-<button class="gs-i {{ nav.channels }}" onClick="{{ go.channels }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"></path></svg><span>Channels</span></button>
-<button class="gs-i {{ nav.numbers }}" onClick="{{ go.numbers }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span>Numbers &amp; voice</span></button>
-<button class="gs-i {{ nav.esim }}" onClick="{{ go.esim }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg><span>eSIM</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"></path></svg><span>Channels</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span>Numbers &amp; voice</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg><span>eSIM</span></button>
 <div class="gs-l">Automate</div>
-<button class="gs-i {{ nav.agents }}" onClick="{{ go.agents }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"></path><path d="M18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"></path></svg><span>AI agents</span></button>
-<button class="gs-i {{ nav.verification }}" onClick="{{ go.verification }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Verification</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"></path><path d="M18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"></path></svg><span>AI agents</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Verification</span></button>
 <div class="gs-l">Reports</div>
-<button class="gs-i {{ nav.audience }}" onClick="{{ go.audience }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M16 14.2a5 5 0 0 1 5.5 4.8"></path></svg><span>Audience</span></button>
-<button class="gs-i {{ nav.insights }}" onClick="{{ go.insights }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg><span>Insights</span></button>
-<button class="gs-i {{ nav.workforce }}" onClick="{{ go.workforce }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Workforce</span></button>
-<button class="gs-i {{ nav.billing }}" onClick="{{ go.billing }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"></rect><path d="M21 10h-4a2 2 0 0 0 0 4h4"></path></svg><span>Billing</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M16 14.2a5 5 0 0 1 5.5 4.8"></path></svg><span>Audience</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg><span>Insights</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Workforce</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"></rect><path d="M21 10h-4a2 2 0 0 0 0 4h4"></path></svg><span>Billing</span></button>
 <div class="gs-l">Admin</div>
-<button class="gs-i {{ nav.developer }}" onClick="{{ go.developer }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg><span>Developer</span></button>
-<button class="gs-i {{ nav.settings }}" onClick="{{ go.settings }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg><span>Settings</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg><span>Developer</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg><span>Settings</span></button>
 </nav>
 <sc-if value="{{ showSideProgress }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ go.home }}" style="margin:8px 10px 12px;padding:12px;border:1px solid #E4E7EC;border-radius:12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:8px">
@@ -152,10 +153,10 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <h2 class="h2">Everything you can do in Orbit</h2>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
 <sc-for list="{{ tools }}" as="t" hint-placeholder-count="8">
-<button onClick="{{ t.go }}" class="card row" style="display:flex;gap:10px;align-items:flex-start;padding:12px;text-align:left;border-radius:11px">
+<div class="card" style="display:flex;gap:10px;align-items:flex-start;padding:12px;text-align:left;border-radius:11px">
 <span class="tile" style="background:{{ t.bg }};color:{{ t.fg }}">{{ t.abbr }}</span>
 <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">{{ t.title }}</span><span style="font-size:12px;line-height:1.4;color:#6B7280">{{ t.desc }}</span></span>
-</button>
+</div>
 </sc-for>
 </div>
 </section>
@@ -231,13 +232,13 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px">
 <section aria-label="Explore Orbit" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center"><h2 class="h2">Explore when you’re ready</h2><span class="mut" style="margin-left:8px">Not needed for your goal yet</span></div>
+<div style="display:flex;align-items:center"><h2 class="h2">Also in Orbit</h2><span class="mut" style="margin-left:8px">Add these later, when you need them</span></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
 <sc-for list="{{ exploreTools }}" as="t" hint-placeholder-count="4">
-<button onClick="{{ t.go }}" class="row" style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #EEF0F3;border-radius:10px;text-align:left">
+<div class="row" style="display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #EEF0F3;border-radius:10px;text-align:left">
 <span class="tile" style="background:{{ t.bg }};color:{{ t.fg }}">{{ t.abbr }}</span>
 <span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:13px;font-weight:600">{{ t.title }}</span><span style="font-size:12px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span></span>
-</button>
+</div>
 </sc-for>
 </div>
 </section>
@@ -315,9 +316,9 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <sc-if value="{{ isGrow }}" hint-placeholder-val="{{ false }}">
 <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px">
 <section class="card" aria-label="Latest conversations" style="padding:16px 0 4px">
-<div style="display:flex;align-items:center;padding:0 20px 10px"><h2 class="h2">Latest conversations</h2><button class="lnk" onClick="{{ go.inbox }}" style="margin-left:auto">Open inbox</button></div>
+<div style="display:flex;align-items:center;padding:0 20px 10px"><h2 class="h2">Latest conversations</h2></div>
 <sc-for list="{{ convs }}" as="c" hint-placeholder-count="5">
-<button class="row" onClick="{{ c.openInInbox }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:11px 20px;border-top:1px solid #EEF0F3;text-align:left">
+<button class="row" onClick="{{ c.openConv }}" style="width:100%;display:flex;align-items:center;gap:12px;padding:11px 20px;border-top:1px solid #EEF0F3;text-align:left">
 <span style="width:28px;height:28px;border-radius:50%;background:#EEF0F3;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ c.ini }}</span>
 <span style="flex:1;min-width:0"><span style="display:flex;gap:8px;align-items:center"><span style="font-size:13px;font-weight:600">{{ c.name }}</span><span style="font-size:11.5px;color:#6B7280">{{ c.ch }}</span></span><span style="display:block;font-size:12.5px;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.preview }}</span></span>
 <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="font-size:11.5px;font-weight:500;color:{{ c.timeColor }}">{{ c.time }}</span><span style="font-size:11.5px;color:#6B7280">{{ c.handler }}</span></span>
@@ -325,7 +326,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 </sc-for>
 </section>
 <section class="card" aria-label="Channels" style="padding:16px 20px 8px;display:flex;flex-direction:column">
-<div style="display:flex;align-items:center;padding-bottom:8px"><h2 class="h2">Channels</h2><button class="lnk" onClick="{{ go.channels }}" style="margin-left:auto">Manage</button></div>
+<div style="display:flex;align-items:center;padding-bottom:8px"><h2 class="h2">Channels</h2></div>
 <sc-for list="{{ channelsList }}" as="ch" hint-placeholder-count="5">
 <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F3">
 <span class="tile" style="width:28px;height:28px;font-size:9.5px;background:{{ ch.bg }};color:{{ ch.fg }}">{{ ch.abbr }}</span>
@@ -383,7 +384,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <div style="display:flex;align-items:center;gap:8px">
 <h2 class="h2">AI agent</h2>
 <span class="pill" style="background:#ECFDF3;color:#067647;border:1px solid #ABEFC6"><span class="dot" style="background:#17B26A"></span>Live on WhatsApp</span>
-<button class="lnk" onClick="{{ go.agents }}" style="margin-left:auto">Manage</button>
+
 </div>
 <div style="display:flex;flex-direction:column;gap:7px">
 <div style="display:flex;justify-content:space-between;font-size:12.5px"><span style="color:#4B5563">Resolution rate</span><span style="font-weight:600">46%</span></div>
@@ -411,7 +412,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <button onClick="{{ campTabs.setActive }}" class="chip" style="height:26px;background:{{ campTabs.aBg }};color:{{ campTabs.aFg }};font-weight:500">Active · {{ campTabs.aCount }}</button>
 <button onClick="{{ campTabs.setDone }}" class="chip" style="height:26px;background:{{ campTabs.dBg }};color:{{ campTabs.dFg }};font-weight:500">Completed · {{ campTabs.dCount }}</button>
 </div>
-<button class="lnk" onClick="{{ go.campaigns }}" style="margin-left:auto">View all</button>
+
 </div>
 <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr);gap:12px;padding:8px 20px;font-size:11.5px;font-weight:500;color:#6B7280;border-top:1px solid #EEF0F3;border-bottom:1px solid #EEF0F3;background:#FCFCFD"><span>Name</span><span>Status</span><span>Delivered</span><span>Click rate</span><span style="text-align:right">Orders</span></div>
 <sc-for list="{{ campRows }}" as="c" hint-placeholder-count="3">
@@ -426,7 +427,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 </section>
 
 <section class="card" aria-label="Channels" style="padding:16px 20px 8px;display:flex;flex-direction:column">
-<div style="display:flex;align-items:center;padding-bottom:8px"><h2 class="h2">Channels</h2><button class="lnk" onClick="{{ go.channels }}" style="margin-left:auto">Manage</button></div>
+<div style="display:flex;align-items:center;padding-bottom:8px"><h2 class="h2">Channels</h2></div>
 <sc-for list="{{ channelsList }}" as="ch" hint-placeholder-count="5">
 <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F3">
 <span class="tile" style="width:28px;height:28px;font-size:9.5px;background:{{ ch.bg }};color:{{ ch.fg }}">{{ ch.abbr }}</span>
@@ -440,7 +441,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 
 <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px">
 <section class="card" aria-label="Team" style="padding:16px 0 4px">
-<div style="display:flex;align-items:center;padding:0 20px 12px"><h2 class="h2">Team today</h2><span class="mut" style="margin-left:10px">3 of 4 online</span><button class="lnk" onClick="{{ go.workforce }}" style="margin-left:auto">View team</button></div>
+<div style="display:flex;align-items:center;padding:0 20px 12px"><h2 class="h2">Team today</h2><span class="mut" style="margin-left:10px">3 of 4 online</span></div>
 <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:12px;padding:8px 20px;font-size:11.5px;font-weight:500;color:#6B7280;border-top:1px solid #EEF0F3;border-bottom:1px solid #EEF0F3;background:#FCFCFD"><span>Person</span><span>Status</span><span>Conversations</span><span>First response</span><span style="text-align:right">Rating</span></div>
 <sc-for list="{{ teamTop }}" as="m" hint-placeholder-count="4">
 <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:12px;align-items:center;padding:10px 20px;border-bottom:1px solid #EEF0F3">
@@ -705,6 +706,26 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 <span style="font-size:11.5px;color:#6B7280;white-space:nowrap">{{ n.time }}</span>
 </div>
 </sc-for>
+</sc-if>
+
+<sc-if value="{{ dConv }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px"><span class="mut">{{ sel.ch }} · {{ sel.handler }}</span><button class="btn bs" onClick="{{ resolveConv }}" style="margin-left:auto;height:30px;font-size:12.5px">Mark resolved</button></div>
+<div style="padding:12px 14px;border-radius:10px;background:#F5F8FF;border:1px solid #D6E2FD;display:flex;flex-direction:column;gap:8px">
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1A3F99"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>AI summary · {{ sel.sentiment }}</span>
+<p style="font-size:12.5px;line-height:1.55;color:#374151">{{ sel.summary }}</p>
+<p style="font-size:12.5px;line-height:1.5;color:#374151"><strong style="font-weight:600">Next step:</strong> {{ sel.next }}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:#F7F8FA">
+<sc-for list="{{ sel.msgs }}" as="m" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:3px">
+<span style="font-size:11px;color:#6B7280">{{ m.who }}</span>
+<span style="max-width:85%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;background:{{ m.bg }};color:{{ m.fg }}">{{ m.text }}</span>
+</div>
+</sc-for>
+</div>
+<textarea aria-label="Reply" value="{{ reply }}" onChange="{{ onReply }}" placeholder="Write a reply..." style="width:100%;height:84px;resize:none;padding:10px 12px;border:1px solid #D0D5DD;border-radius:9px;font-size:13px;outline:0"></textarea>
+<div style="display:flex;gap:8px"><button class="btn bs" onClick="{{ useSuggestion }}" style="height:34px;color:#1A4FC4"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Use AI suggestion</button><button class="btn bp" onClick="{{ sendReply }}" style="height:34px;margin-left:auto">Send</button></div>
+<sc-if value="{{ hasNextWaiting }}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ openNextWaiting }}" style="align-self:flex-start">Next waiting chat →</button></sc-if>
 </sc-if>
 
 <sc-if value="{{ dLog }}" hint-placeholder-val="{{ false }}">
@@ -1057,7 +1078,7 @@ class Component extends DCLogic {
     // ---------- navigation ----------
     const pages = ['home','campaigns','inbox','teamschat','channels','numbers','esim','agents','verification','audience','insights','workforce','billing','developer','settings'];
     const go = {}, nav = {};
-    pages.forEach((p) => { go[p] = () => set({ page: p, drawer: null }); nav[p] = S.page === p ? 'on' : ''; });
+    pages.forEach((p) => { go[p] = () => set({ page: 'home', drawer: null }); nav[p] = S.page === p ? 'on' : ''; });
     const titles = { home: 'Home', campaigns: 'Campaigns', inbox: 'Inbox', teamschat: 'Teams chat', channels: 'Channels', numbers: 'Numbers & voice', esim: 'eSIM', agents: 'AI agents', verification: 'Verification', audience: 'Audience', insights: 'Insights', workforce: 'Team', billing: 'Billing', developer: 'Developer', settings: 'Settings' };
 
     const sel1 = (on) => ({ bc: on ? '#1A62F2' : '#E5E7EB', bg: on ? '#F5F8FF' : '#FFFFFF', ring: on ? '5px solid #1A62F2' : '1.5px solid #C4C9D2' });
@@ -1247,7 +1268,7 @@ class Component extends DCLogic {
     if (ma3) { primary = launchAgent; primaryLabel = deployLive.length ? 'Turn on agent' : 'Save agent'; }
     if (mi1) { primary = sendInvites; primaryLabel = emails.length ? 'Send ' + emails.length + (emails.length === 1 ? ' invite' : ' invites') : 'Send invites'; primaryOpacity = emails.length ? 1 : 0.5; }
     if (isSuccess) { primary = closeModal; primaryLabel = 'Done'; }
-    if (mc4) { primary = () => set({ modal: null, page: 'campaigns' }); primaryLabel = 'View campaigns'; }
+    if (mc4) { primary = () => set({ modal: null, drawer: 'campaign', drawerId: (S.lastCamp || {}).id }); primaryLabel = 'View campaign'; }
     const totalSteps = 3;
     const shownStep = Math.min(st, totalSteps);
     const bar = (n) => (n <= shownStep ? '#1A62F2' : '#E5E7EB');
@@ -1273,9 +1294,9 @@ class Component extends DCLogic {
       { id: 'profile', title: 'Business profile', short: 'Name, logo and country', time: 'About 1 min', why: 'Orbit uses it to fill in channels, AI agents and campaigns for you.', ai: 'Orbit AI can fill this in from ' + (S.site || 'your website') + ': business name, logo, country and opening hours.', cta: 'Fill in with AI', doneText: 'Filled in from ' + (S.site || 'your website'), doneCta: 'Edit',
         act: () => { if (S.setup.profile) { this.flash('Profile: Acme Retail · Karachi, Pakistan · Retail & fashion'); return; } this.setState({ setup: Object.assign({}, S.setup, { profile: true }), aiLog: this.addLog('Filled in your business profile from ' + (S.site || 'your website'), 'profile') }); this.flash('Orbit AI filled in your business profile', 'profile'); } },
       { id: 'channel', title: 'Connect a channel', short: 'WhatsApp, SMS, Email, RCS or Voice', time: 'About 3 min', why: 'Channels are how customers reach you, and how you send campaigns.', ai: 'Recommended: WhatsApp. Most of your customers already use it, and you can add SMS as a backup later.', cta: 'Connect WhatsApp', doneText: chDoneText, doneCta: 'Add another', act: openChannel(S.setup.channel ? null : 'whatsapp') },
-      { id: 'agent', title: 'Create your AI agent', short: 'Answers common questions for you', time: 'About 4 min', why: 'It answers common questions day and night, and hands harder ones to your team.', ai: 'Orbit AI found answers about delivery, returns and sizes on ' + (S.site || 'your website') + '. Your agent can use them from day one.', cta: 'Create with AI', doneText: S.myAgents.length ? S.myAgents[S.myAgents.length - 1].name + ' · ' + S.myAgents[S.myAgents.length - 1].status : '', doneCta: 'View', act: S.setup.agent ? go.agents : openAgent },
+      { id: 'agent', title: 'Create your AI agent', short: 'Answers common questions for you', time: 'About 4 min', why: 'It answers common questions day and night, and hands harder ones to your team.', ai: 'Orbit AI found answers about delivery, returns and sizes on ' + (S.site || 'your website') + '. Your agent can use them from day one.', cta: 'Create with AI', doneText: S.myAgents.length ? S.myAgents[S.myAgents.length - 1].name + ' · ' + S.myAgents[S.myAgents.length - 1].status : '', doneCta: 'Create another', act: openAgent },
       { id: 'team', title: 'Invite your team', short: 'Add the people who will reply', time: 'About 1 min', why: 'Add the people who will reply to customers and run campaigns.', ai: 'Teams your size usually start with 2–3 agents and 1 admin.', cta: 'Invite people', doneText: S.myTeam.length + (S.myTeam.length === 1 ? ' invite sent' : ' invites sent'), doneCta: 'Invite more', act: openInvite },
-      { id: 'campaign', title: 'Create your first campaign', short: 'A welcome offer or announcement', time: 'About 3 min', why: 'Send a welcome offer or announcement. Start with a test to yourself.', ai: 'Orbit AI can write a welcome offer for you. Send it to yourself first to see how it looks.', cta: 'Create campaign', doneText: S.myCamps.length ? S.myCamps[S.myCamps.length - 1].name : '', doneCta: 'View', act: S.setup.campaign ? go.campaigns : openCampaign }
+      { id: 'campaign', title: 'Create your first campaign', short: 'A welcome offer or announcement', time: 'About 3 min', why: 'Send a welcome offer or announcement. Start with a test to yourself.', ai: 'Orbit AI can write a welcome offer for you. Send it to yourself first to see how it looks.', cta: 'Create campaign', doneText: S.myCamps.length ? S.myCamps[S.myCamps.length - 1].name : '', doneCta: 'View', act: S.setup.campaign ? () => set({ drawer: 'campaign', drawerId: S.myCamps[S.myCamps.length - 1].id }) : openCampaign }
     ];
     if (campaignFirst) { const c = stepDefs.splice(4, 1)[0]; stepDefs.splice(2, 0, c); }
     let foundCurrent = false;
@@ -1311,15 +1332,18 @@ class Component extends DCLogic {
     };
     const waitingGrow = [0, 1, 2].filter((i) => !S.resolved['grow' + i]).length;
     const prGrow = [
-      { id: 'gwait', label: 'Waiting', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: waitingGrow + (waitingGrow === 1 ? ' customer is' : ' customers are') + ' waiting for a reply', body: 'The AI agent wasn’t sure how to answer these, so it passed them to you.', cta: 'Reply now', btnClass: 'bp', act: go.inbox, hide: waitingGrow === 0 },
+      { id: 'gwait', label: 'Waiting', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: waitingGrow + (waitingGrow === 1 ? ' customer is' : ' customers are') + ' waiting for a reply', body: 'The AI agent wasn’t sure how to answer these, so it passed them to you.', cta: 'Reply now', btnClass: 'bp', act: () => openConv(firstWaiting()), hide: waitingGrow === 0 },
       { id: 'sizes', label: 'Improve AI agent', labelColor: '#B54708', dot: '#F79009', border: '#E5E7EB', bg: '#fff', title: '2 size questions went to you instead of the AI agent', body: 'Orbit AI drafted an answer from your size guide.', cta: 'Review answer', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'sizes' }), canDismiss: true },
       { id: 'firstcamp', label: 'Next step', labelColor: '#1A4FC4', dot: '#1A62F2', border: '#E5E7EB', bg: '#fff', title: 'Your 212 contacts haven’t heard from you yet', body: 'Orbit AI drafted a welcome offer for them. Most stores send one in their first week.', cta: 'Create campaign', btnClass: 'bs', act: () => openCampaign(), canDismiss: true, hide: S.myCamps.length > 0 }
     ];
     const pr = [
-      { id: 'wait', label: 'Urgent', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: '12 customers have waited more than 1 hour', body: 'Most are WhatsApp questions about delayed orders. 2 agents are online.', cta: 'Open waiting chats', btnClass: 'bp', act: go.inbox },
+      { id: 'wait', label: 'Urgent', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: '12 customers have waited more than 1 hour', body: 'Most are WhatsApp questions about delayed orders. 2 agents are online.', cta: 'Open waiting chats', btnClass: 'bp', act: () => openConv(firstWaiting()) },
       { id: 'bf', label: 'Opportunity', labelColor: '#1A4FC4', dot: '#1A62F2', border: '#E5E7EB', bg: '#fff', title: 'Black Friday clicks are 2× higher on WhatsApp', body: 'Send the remaining 8,400 messages on WhatsApp first, with SMS as backup.', cta: 'Review change', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'bf' }), canDismiss: true },
       { id: 'agent', label: 'Improve AI agent', labelColor: '#B54708', dot: '#F79009', border: '#E5E7EB', bg: '#fff', title: '34 order-tracking questions went to your team', body: 'Orbit AI drafted an answer from your shipping page.', cta: 'Review answer', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'agent' }), canDismiss: true }
     ];
+    const openConv = (i) => set({ drawer: 'conv', convSel: i, reply: '' });
+    const waitingIdx = () => convBase.map((c, i) => i).filter((i) => convBase[i].waiting && !S.resolved[S.mode + i]);
+    const firstWaiting = () => (waitingIdx()[0] !== undefined ? waitingIdx()[0] : 0);
     const dismissCard = (id) => () => {
       const d = Object.assign({}, S.dismissed); d[id] = true;
       this.setState({ dismissed: d, drawer: null });
@@ -1394,7 +1418,7 @@ class Component extends DCLogic {
     const ci = Math.min(S.convSel, Math.max(convBase.length - 1, 0));
     const convs = convBase.map((c, i) => {
       const done = !!S.resolved[S.mode + i];
-      return Object.assign({}, c, { preview: (S.sent[S.mode + i] || []).length ? 'You: ' + S.sent[S.mode + i].slice(-1)[0] : c.msgs[c.msgs.length - 1][1], time: done ? 'Resolved' : c.time, timeColor: done ? '#067647' : (c.waiting ? '#B42318' : '#6B7280'), bg: i === ci ? '#F5F8FF' : '#fff', bl: i === ci ? '#1A62F2' : 'transparent', pick: () => set({ convSel: i, reply: '' }), ini: c.name.split(' ').map((w) => w[0]).join('').slice(0, 2), openInInbox: () => set({ page: 'inbox', convSel: i, reply: '' }) });
+      return Object.assign({}, c, { preview: (S.sent[S.mode + i] || []).length ? 'You: ' + S.sent[S.mode + i].slice(-1)[0] : c.msgs[c.msgs.length - 1][1], time: done ? 'Resolved' : c.time, timeColor: done ? '#067647' : (c.waiting ? '#B42318' : '#6B7280'), bg: i === ci ? '#F5F8FF' : '#fff', bl: i === ci ? '#1A62F2' : 'transparent', pick: () => set({ convSel: i, reply: '' }), ini: c.name.split(' ').map((w) => w[0]).join('').slice(0, 2), openConv: () => openConv(i) });
     });
     const selC = convBase[ci];
     const sel = selC ? Object.assign({}, selC, { ini: selC.name.split(' ').map((w) => w[0]).join('').slice(0, 2), msgs: selC.msgs.map((m) => Object.assign({ text: m[1] }, msgStyle[m[0]])).concat((S.sent[S.mode + ci] || []).map((t) => Object.assign({ text: t }, msgStyle.me))) }) : { ini: '', name: '', ch: '', handler: '', msgs: [], summary: '', sentiment: '', next: '' };
@@ -1430,7 +1454,7 @@ class Component extends DCLogic {
     const prompts = isGrow ? promptsGrow : isActive ? [
       { q: 'Summarise today for me', a: '12 chats have waited over an hour, so start there. Black Friday is 62% sent and doing well on WhatsApp. Email bounces are rising, so check your list before the December newsletter.', action: 'Open waiting chats', go: 'inbox' },
       { q: 'Why did response time improve?', a: 'Your AI agent solved 46% of conversations on its own, up 5 points, so fewer chats were waiting for the team. Sana and Hira also replied faster than last week.' },
-      { q: 'Which campaign did best?', a: 'Abandoned cart reminder has the highest click rate at 12.1%. Of the one-off campaigns, 11.11 Flash sale did best with 9.7% clicks and 344 orders.', action: 'View campaigns', go: 'campaigns' },
+      { q: 'Which campaign did best?', a: 'Abandoned cart reminder has the highest click rate at 12.1%. Of the one-off campaigns, 11.11 Flash sale did best with 9.7% clicks and 344 orders.', action: 'See its results', camp: 'cart' },
       { q: 'How do I fix the email bounces?', a: '212 addresses in your list look invalid. Orbit can remove them before the December newsletter goes out on Dec 2.' }
     ] : [
       { q: 'What can I do with Orbit?', a: 'Orbit puts all your customer messaging in one place. Send campaigns on SMS, WhatsApp, Email and RCS, answer customers from one shared inbox, let AI agents handle common questions, and add numbers, voice and verification when you need them.' },
@@ -1440,7 +1464,7 @@ class Component extends DCLogic {
     ];
     const askPrompts = prompts.map((p, i) => { const on = S.askSel === i && S.drawer === 'ask'; return { q: p.q, bc: on ? '#1A62F2' : '#E5E7EB', bg: on ? '#F5F8FF' : '#fff', fg: on ? '#1A4FC4' : '#374151', pick: () => set({ drawer: 'ask', askSel: i }) }; });
     const ap = prompts[S.askSel];
-    const askAction = () => { if (!ap) return; if (ap.modal === 'campaign') { openCampaign(); return; } if (ap.ch) { set({ drawer: null, modal: 'channel', step: 2, chType: ap.ch, chValue: '' }); } else if (ap.go) { set({ drawer: null, page: ap.go }); } };
+    const askAction = () => { if (!ap) return; if (ap.modal === 'campaign') { openCampaign(); return; } if (ap.camp) { set({ drawer: 'campaign', drawerId: ap.camp }); return; } if (ap.go === 'inbox') { openConv(firstWaiting()); return; } if (ap.ch) { set({ drawer: null, modal: 'channel', step: 2, chType: ap.ch, chValue: '' }); } else if (ap.go) { set({ drawer: null, page: ap.go }); } };
 
     // ---------- notifications ----------
     const notifsGrow = [
@@ -1468,7 +1492,7 @@ class Component extends DCLogic {
       funnel: (cdRaw.funnel || []).map((f) => ({ label: f[0], value: f[1], pct: f[2] })),
       emptyNote: cdRaw.status === 'draft' ? 'This campaign sends once its channel is connected.' : (cdRaw.status === 'scheduled' ? 'Results appear here once it starts sending.' : 'Deliveries and clicks will appear in a few minutes.'),
       ai: cdRaw.ai || '' });
-    const drawerTitle = { insight: 'Recommendation', campaign: cdRaw.name, notif: 'Notifications', ask: 'Ask Orbit AI', log: 'What Orbit AI did' }[D] || '';
+    const drawerTitle = { insight: 'Recommendation', campaign: cdRaw.name, notif: 'Notifications', ask: 'Ask Orbit AI', log: 'What Orbit AI did', conv: sel.name }[D] || '';
 
     // ---------- AI log ----------
     const seedLog = isActive ? [
@@ -1511,7 +1535,8 @@ class Component extends DCLogic {
       openAsk: () => set({ drawer: 'ask', askSel: -1 }), openNotif: () => set({ drawer: 'notif' }),
       hasBell: notifs.length > 0, inboxBadge: (isActive || isGrow) && (isActive || waitingGrow > 0), inboxBadgeText: isActive ? '12' : String(waitingGrow),
       canSimApprove: isNew && S.chans.whatsapp === 'pending', simApprove: simApprove,
-      openLog: () => set({ drawer: 'log' }), dLog: S.drawer === 'log', aiLog: aiLog, logEmpty: aiLog.length === 0, logCount: aiLog.length,
+      openLog: () => set({ drawer: 'log' }), dConv: S.drawer === 'conv',
+      hasNextWaiting: waitingIdx().filter((i) => i !== ci).length > 0, openNextWaiting: () => openConv(waitingIdx().filter((i) => i !== ci)[0]), dLog: S.drawer === 'log', aiLog: aiLog, logEmpty: aiLog.length === 0, logCount: aiLog.length,
       toastHasUndo: !!S.toastUndo, toastUndo: () => { if (S.toastUndo) this.doUndo(S.toastUndo); },
       hasHidden: hiddenCount > 0, hiddenText: hiddenCount + ' hidden · Show', showHidden: () => set({ dismissed: {} }), noPriorities: priorities.length === 0,
       kpiCols: isGrow ? 3 : 5, homeHello: isGrow ? 'Good morning, Ahmed' : 'Good afternoon, Ahmed',
