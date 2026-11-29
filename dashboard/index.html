@@ -708,7 +708,51 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 </sc-for>
 </sc-if>
 
+<sc-if value="{{ dQueue }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ queueHas }}" hint-placeholder-val="{{ true }}">
+<p class="mut" style="line-height:1.5">{{ queueSub }}</p>
+<sc-if value="{{ hasSimple }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#F5F8FF;border:1px solid #D6E2FD">
+<span style="color:#1A62F2;display:flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg></span>
+<span style="flex:1;font-size:12.5px;line-height:1.45;color:#374151">{{ simpleText }}</span>
+<button class="btn bs" onClick="{{ openBulk }}" style="height:30px;padding:0 10px;font-size:12.5px">Review replies</button>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;border:1px solid #EEF0F3;border-radius:12px;overflow:hidden">
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="5">
+<button class="row" onClick="{{ q.open }}" style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #EEF0F3;text-align:left;width:100%">
+<span style="width:30px;height:30px;border-radius:50%;background:#EEF0F3;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ q.ini }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;font-weight:600">{{ q.name }}</span><span style="font-size:11.5px;color:#6B7280">{{ q.ch }}</span><span style="margin-left:auto;font-size:11.5px;font-weight:500;color:#B42318">{{ q.wait }}</span></span>
+<span style="font-size:12.5px;line-height:1.45;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ q.summary }}</span>
+<span style="display:flex;align-items:center;gap:6px;margin-top:2px"><span class="pill" style="height:20px;background:{{ q.urgBg }};color:{{ q.urgFg }}">{{ q.urgLabel }}</span><span style="font-size:11.5px;color:#6B7280">{{ q.why }}</span><sc-if value="{{ q.assigned }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#1A4FC4;margin-left:auto">{{ q.assignee }}</span></sc-if></span>
+</span>
+</button>
+</sc-for>
+</div>
+<button class="lnk" onClick="{{ openInInbox }}" style="align-self:flex-start;color:#6B7280">Open full Inbox</button>
+</sc-if>
+<sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 16px">
+<span style="width:48px;height:48px;border-radius:50%;background:#ECFDF3;color:#067647;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<p style="font-size:15px;font-weight:600">All caught up</p>
+<p class="mut" style="line-height:1.5;max-width:280px">No customers are waiting. New chats that need you will show up here and on your dashboard.</p>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ dBulk }}" hint-placeholder-val="{{ false }}">
+<p style="font-size:13px;line-height:1.55;color:#4B5563">Orbit AI wrote these from your website and policies. Untick any you want to answer yourself.</p>
+<sc-for list="{{ bulkItems }}" as="b" hint-placeholder-count="4">
+<button onClick="{{ b.toggle }}" style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E5E7EB;border-radius:10px;text-align:left;width:100%">
+<span style="width:18px;height:18px;border-radius:5px;background:{{ b.box }};border:1.5px solid {{ b.boxBc }};color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600">{{ b.name }} <span style="font-weight:400;color:#6B7280;font-size:11.5px">{{ b.ch }}</span></span><span style="font-size:12.5px;line-height:1.5;color:#1A3F99;padding:8px 10px;border-radius:10px;background:#EEF3FE">{{ b.reply }}</span></span>
+</button>
+</sc-for>
+</sc-if>
+
 <sc-if value="{{ dConv }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ backToQueue }}" style="align-self:flex-start">← All waiting chats</button></sc-if>
 <div style="display:flex;align-items:center;gap:8px"><span class="mut">{{ sel.ch }} · {{ sel.handler }}</span><button class="btn bs" onClick="{{ resolveConv }}" style="margin-left:auto;height:30px;font-size:12.5px">Mark resolved</button></div>
 <div style="padding:12px 14px;border-radius:10px;background:#F5F8FF;border:1px solid #D6E2FD;display:flex;flex-direction:column;gap:8px">
 <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1A3F99"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>AI summary · {{ sel.sentiment }}</span>
@@ -725,7 +769,8 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 </div>
 <textarea aria-label="Reply" value="{{ reply }}" onChange="{{ onReply }}" placeholder="Write a reply..." style="width:100%;height:84px;resize:none;padding:10px 12px;border:1px solid #D0D5DD;border-radius:9px;font-size:13px;outline:0"></textarea>
 <div style="display:flex;gap:8px"><button class="btn bs" onClick="{{ useSuggestion }}" style="height:34px;color:#1A4FC4"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Use AI suggestion</button><button class="btn bp" onClick="{{ sendReply }}" style="height:34px;margin-left:auto">Send</button></div>
-<sc-if value="{{ hasNextWaiting }}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ openNextWaiting }}" style="align-self:flex-start">Next waiting chat →</button></sc-if>
+<sc-if value="{{ hasMates }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="mut" style="margin-right:2px">Assign to</span><sc-for list="{{ assignChips }}" as="a" hint-placeholder-count="3"><button onClick="{{ a.pick }}" class="chip" style="height:28px;border:1.5px solid {{ a.bc }};background:{{ a.bg }};font-weight:500">{{ a.name }}</button></sc-for></div></sc-if>
+<div style="display:flex;align-items:center"><sc-if value="{{ hasNextWaiting }}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ openNextWaiting }}">Next waiting chat →</button></sc-if><button class="lnk" onClick="{{ openInInbox }}" style="margin-left:auto;color:#6B7280">Open in Inbox</button></div>
 </sc-if>
 
 <sc-if value="{{ dLog }}" hint-placeholder-val="{{ false }}">
@@ -755,6 +800,9 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 </sc-if>
 </sc-if>
 </div>
+<sc-if value="{{ dBulk }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;padding:14px 18px;border-top:1px solid #E5E7EB"><button class="btn bp" onClick="{{ sendBulk }}" style="flex:1">{{ bulkLabel }}</button><button class="btn bs" onClick="{{ backToQueue }}">Back</button></div>
+</sc-if>
 <sc-if value="{{ dInsight }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:10px;padding:14px 18px;border-top:1px solid #E5E7EB"><button class="btn bp" onClick="{{ ins.apply }}" style="flex:1">{{ ins.applyText }}</button><button class="btn bs" onClick="{{ ins.dismiss }}">Not now</button></div>
 </sc-if>
@@ -1044,7 +1092,7 @@ class Component extends DCLogic {
       invEmails: '', invRole: 'agent',
       drawer: null, drawerId: null, toast: null, applied: {}, convSel: 0, campTab: 'active',
       askSel: -1, reply: '', sent: {}, resolved: {},
-      dismissed: {}, aiLog: [], growBarHidden: false, extraNotifs: [], toastUndo: null
+      dismissed: {}, assigned: {}, fromQueue: false, bulkSel: {}, aiLog: [], growBarHidden: false, extraNotifs: [], toastUndo: null
     };
   }
   componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._c); }
@@ -1065,6 +1113,7 @@ class Component extends DCLogic {
     const patch = { aiLog: log, toast: null, toastUndo: null };
     if (key.indexOf('ins:') === 0) { const a = Object.assign({}, S.applied); delete a[key.slice(4)]; patch.applied = a; }
     if (key.indexOf('dismiss:') === 0) { const d = Object.assign({}, S.dismissed); delete d[key.slice(8)]; patch.dismissed = d; }
+    if (key === 'bulk' && this._bulkPrev) { patch.sent = this._bulkPrev.sent; patch.resolved = this._bulkPrev.resolved; }
     if (key === 'profile') { patch.setup = Object.assign({}, S.setup, { profile: false }); }
     this.setState(patch);
   }
@@ -1324,33 +1373,124 @@ class Component extends DCLogic {
     ].map((t) => Object.assign({}, t, { go: go[t.id] }));
     const exploreTools = toolsAll.filter((t) => ['numbers', 'verification', 'audience', 'developer'].indexOf(t.id) >= 0);
 
+    // ---------- conversations + waiting queue ----------
+    const msgStyle = { c: { align: 'flex-start', bg: '#fff', fg: '#111827', who: 'Customer' }, ai: { align: 'flex-end', bg: '#EEF3FE', fg: '#1A3F99', who: 'AI agent' }, me: { align: 'flex-end', bg: '#1A62F2', fg: '#fff', who: 'You' } };
+    const convSample = [
+      { name: 'Ayesha Raza', ch: 'WhatsApp', time: '1h 12m', mins: 72, waiting: true, urg: 'high', simple: false, why: 'Second late order · frustrated', handler: 'Handed to the team', sentiment: 'Frustrated', summary: 'Order #4821 was placed 5 days ago and promised in 2. The courier shows it at the Lahore hub. Second late order for this customer.', next: 'Apologise, share the tracking link and offer free delivery on the next order.', suggestion: 'I’m really sorry for the wait, Ayesha. Your order #4821 is at our Lahore hub and will be delivered tomorrow. Here’s your tracking link: acme.com/track/4821. Your next delivery is on us.',
+        msgs: [['c', 'Hi, I ordered 5 days ago (#4821) and it still hasn’t arrived.'], ['ai', 'Sorry about the wait! Order #4821 is at the Lahore hub. I’m getting someone from the team to help.'], ['c', 'It said 2 day delivery. This is the second time.']] },
+      { name: 'Mehwish Ali', ch: 'WhatsApp', time: '52m', mins: 52, waiting: true, urg: 'high', simple: false, why: 'Payment problem · charged twice', handler: 'Handed to the team', sentiment: 'Upset', summary: 'Says she was charged twice for order #4877 (PKR 6,400 each). Payment records show one capture and one pending hold.', next: 'Explain the second charge is a hold that drops off within 3 days. Offer to escalate to billing if it doesn’t.', suggestion: 'Hi Mehwish, sorry for the worry. Only one payment of PKR 6,400 went through for order #4877. The second one is a temporary hold from your bank and disappears within 3 working days. If it’s still there on Friday, reply here and I’ll sort it out with our billing team.',
+        msgs: [['c', 'I’ve been charged TWICE for order #4877!!'], ['ai', 'I’m sorry about that. I’m passing this to our team so they can check your payment right away.']] },
+      { name: 'Usman Tariq', ch: 'SMS', time: '1h 05m', mins: 65, waiting: true, urg: 'medium', simple: true, why: 'Stock question · ready to buy', handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking whether the blue puffer jacket is available in size L.', next: 'Size L is back in stock on Dec 3. Offer to reserve one.', suggestion: 'Hi Usman, size L is back in stock on December 3. Want me to reserve one for you?',
+        msgs: [['c', 'Do you have the blue puffer jacket in size L?'], ['ai', 'I couldn’t find size L in stock right now. I’ve asked the team to check.']] },
+      { name: 'Fatima Noor', ch: 'Email', time: '48m', mins: 48, waiting: true, urg: 'medium', simple: true, why: 'Return request · within 14 days', handler: 'Unassigned', sentiment: 'Neutral', summary: 'Wants to return two items from order #4790. Within the 14-day return window.', next: 'Send the returns link and confirm free pickup.', suggestion: 'Hi Fatima, you can return both items here: acme.com/returns. We’ll pick them up for free within 2 days.',
+        msgs: [['c', 'I’d like to return two items from order #4790. How do I do that?']] },
+      { name: 'Hamza Sheikh', ch: 'WhatsApp', time: '41m', mins: 41, waiting: true, urg: 'low', simple: true, why: 'Opening hours question', handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking whether the Dolmen Mall store is open on Sunday.', next: 'Share Sunday opening hours: 12:00 to 10:00 pm.', suggestion: 'Hi Hamza, yes, our Dolmen Mall store is open on Sunday from 12:00 to 10:00 pm.',
+        msgs: [['c', 'Is your Dolmen Mall store open on Sunday?']] },
+      { name: 'Danish Qureshi', ch: 'WhatsApp', time: '33m', mins: 33, waiting: true, urg: 'low', simple: true, why: 'Payment options question', handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking if cash on delivery is available in Multan.', next: 'Confirm cash on delivery works across Pakistan, including Multan.', suggestion: 'Hi Danish, yes, cash on delivery is available in Multan and everywhere else in Pakistan.',
+        msgs: [['c', 'COD available in Multan?']] },
+      { name: 'Ali Hassan', ch: 'WhatsApp', time: '12m', mins: 12, waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Promo code issue. The AI agent explained codes are case-sensitive. Solved.', next: 'No action needed.', suggestion: 'Glad that worked, Ali! Enjoy your order.',
+        msgs: [['c', 'My promo code isn’t working'], ['ai', 'Codes are case-sensitive. Try WELCOME10 in capitals.'], ['c', 'Thanks, that solved it!']] },
+      { name: 'Zainab Iqbal', ch: 'WhatsApp', time: '5m', mins: 5, waiting: false, handler: 'AI agent', sentiment: 'Neutral', summary: 'Wants to change the delivery address on an order. The AI agent is collecting details.', next: 'Let the AI agent finish. It will update the address automatically.', suggestion: 'Hi Zainab, I’ve updated your address. You’ll get a confirmation shortly.',
+        msgs: [['c', 'Can I change my delivery address?'], ['ai', 'Yes! Please share the new address and your order number.']] }
+    ];
+    const testConvs = S.testConv ? [{ name: 'Test customer', ch: connectedIds.length ? CH[connectedIds[0]].name : 'WhatsApp', time: 'now', mins: 0, waiting: false, handler: S.myAgents.length ? 'Answered by ' + S.myAgents[0].name : 'Unassigned', sentiment: 'Neutral', summary: 'A test message: the customer asks whether you deliver to Lahore.', next: S.myAgents.length ? 'Your AI agent answered. Nothing to do.' : 'Reply yourself, or create an AI agent to answer questions like this automatically.', suggestion: 'Yes, we deliver to Lahore in 2–3 working days.',
+      msgs: S.myAgents.length ? [['c', 'Hi, do you deliver to Lahore?'], ['ai', 'Yes, we do! Orders to Lahore usually arrive in 2–3 working days.']] : [['c', 'Hi, do you deliver to Lahore?']] }] : [];
+    const convGrow = [
+      { name: 'Sara Khan', ch: 'WhatsApp', time: '18m', mins: 18, waiting: true, urg: 'medium', simple: false, why: 'Sizing question · ready to buy', handler: 'Handed to you', sentiment: 'Neutral', summary: 'Asking which size to pick in the wool coat. She is usually a medium.', next: 'Suggest a medium and share the size guide. Then add a size answer to your AI agent.', suggestion: 'Hi Sara, the wool coat runs true to size, so a medium should fit well. Here’s our size guide: acme.com/sizes',
+        msgs: [['c', 'Hi! Which size should I get in the wool coat? I’m normally a medium.'], ['ai', 'Good question! Let me get someone from the team who can help with sizing.']] },
+      { name: 'Usman Tariq', ch: 'WhatsApp', time: '12m', mins: 12, waiting: true, urg: 'medium', simple: true, why: 'Stock question', handler: 'Handed to you', sentiment: 'Neutral', summary: 'Wants to know if the blue puffer jacket comes in size L.', next: 'Size L is back on Dec 3. Offer to reserve one.', suggestion: 'Hi Usman, size L is back in stock on December 3. Want me to reserve one for you?',
+        msgs: [['c', 'Do you have the blue puffer jacket in L?'], ['ai', 'I’m not sure about stock for size L. I’ve asked the team to check.']] },
+      { name: 'Fatima Noor', ch: 'Email', time: '6m', mins: 6, waiting: true, urg: 'low', simple: true, why: 'Payment options question', handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking whether she can pay cash on delivery.', next: 'Confirm cash on delivery is available across Pakistan.', suggestion: 'Hi Fatima, yes, cash on delivery is available everywhere in Pakistan.',
+        msgs: [['c', 'Can I pay cash on delivery?']] },
+      { name: 'Ali Hassan', ch: 'WhatsApp', time: '1h', mins: 60, waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Asked about delivery to Lahore. The AI agent answered. Solved.', next: 'No action needed.', suggestion: 'Glad I could help, Ali!',
+        msgs: [['c', 'Do you deliver to Lahore?'], ['ai', 'Yes! Orders to Lahore arrive in 2–3 working days.'], ['c', 'Great, thanks']] },
+      { name: 'Zainab Iqbal', ch: 'WhatsApp', time: '2h', mins: 120, waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Asked about return policy. Solved by the AI agent.', next: 'No action needed.', suggestion: 'You’re welcome, Zainab!',
+        msgs: [['c', 'What is your return policy?'], ['ai', 'You can return items within 14 days, and we pick them up for free.']] }
+    ];
+    const convBase = isActive ? convSample : (isGrow ? convGrow : testConvs);
+    const ci = Math.min(S.convSel, Math.max(convBase.length - 1, 0));
+    const K = (i) => S.mode + i;
+    const isWaiting = (i) => !!convBase[i] && convBase[i].waiting && !S.resolved[K(i)];
+    const URG = { high: { r: 0, l: 'Urgent', bg: '#FEF3F2', fg: '#B42318' }, medium: { r: 1, l: 'Soon', bg: '#FFFAEB', fg: '#B54708' }, low: { r: 2, l: 'Simple', bg: '#F3F4F6', fg: '#374151' } };
+    const waitingIdx = () => convBase.map((c, i) => i).filter(isWaiting)
+      .sort((a, b) => (URG[convBase[a].urg].r - URG[convBase[b].urg].r) || (convBase[b].mins - convBase[a].mins));
+    const waitList = waitingIdx();
+    const waitCount = waitList.length;
+    const firstWaiting = () => (waitList.length ? waitList[0] : 0);
+    const openConv = (i, fromQueue) => set({ drawer: 'conv', convSel: i, reply: '', fromQueue: !!fromQueue });
+    const openQueue = () => set({ drawer: 'queue', reply: '' });
+    const handlerOf = (i) => (S.assigned[K(i)] ? 'Assigned to ' + S.assigned[K(i)] : convBase[i].handler);
+    const longest = waitList.length ? Math.max.apply(null, waitList.map((i) => convBase[i].mins)) : 0;
+    const fmtMins = (m) => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
+    const convs = convBase.map((c, i) => {
+      const done = !!S.resolved[K(i)];
+      const replied = (S.sent[K(i)] || []).length > 0;
+      return Object.assign({}, c, { handler: handlerOf(i), preview: replied ? 'You: ' + S.sent[K(i)].slice(-1)[0] : c.msgs[c.msgs.length - 1][1], time: done ? (replied ? 'Replied' : 'Resolved') : c.time, timeColor: done ? '#067647' : (c.waiting ? '#B42318' : '#6B7280'), bg: i === ci ? '#F5F8FF' : '#fff', bl: i === ci ? '#1A62F2' : 'transparent', pick: () => set({ convSel: i, reply: '' }), ini: c.name.split(' ').map((w) => w[0]).join('').slice(0, 2), openConv: () => openConv(i, false) });
+    });
+    const queue = waitList.map((i) => {
+      const c = convBase[i]; const u = URG[c.urg];
+      return { name: c.name, ch: c.ch, wait: c.time, why: c.why, summary: c.summary, urgLabel: u.l, urgBg: u.bg, urgFg: u.fg, assigned: !!S.assigned[K(i)], assignee: S.assigned[K(i)] ? 'Assigned to ' + S.assigned[K(i)] : '', ini: c.name.split(' ').map((w) => w[0]).join('').slice(0, 2), open: () => openConv(i, true) };
+    });
+    const simpleIdx = waitList.filter((i) => convBase[i].simple);
+    const bulkSel = S.bulkSel || {};
+    const bulkItems = simpleIdx.map((i) => {
+      const on = bulkSel[K(i)] !== false;
+      return { name: c0(i).name, ch: c0(i).ch, reply: c0(i).suggestion, on: on, box: on ? '#1A62F2' : '#fff', boxBc: on ? '#1A62F2' : '#C4C9D2', toggle: () => { const b = Object.assign({}, bulkSel); b[K(i)] = !on; set({ bulkSel: b }); } };
+    });
+    function c0(i) { return convBase[i]; }
+    const bulkChosen = simpleIdx.filter((i) => bulkSel[K(i)] !== false);
+    const sendBulk = () => {
+      if (!bulkChosen.length) { this.flash('Pick at least one reply'); return; }
+      this._bulkPrev = { sent: S.sent, resolved: S.resolved };
+      const sent = Object.assign({}, S.sent); const res = Object.assign({}, S.resolved);
+      bulkChosen.forEach((i) => { sent[K(i)] = (sent[K(i)] || []).concat([convBase[i].suggestion]); res[K(i)] = true; });
+      const n = bulkChosen.length;
+      this.setState({ sent: sent, resolved: res, drawer: 'queue', bulkSel: {}, aiLog: this.addLog('Sent AI replies to ' + n + ' simple chats you approved', 'bulk') });
+      this.flash('Sent ' + n + (n === 1 ? ' reply' : ' replies'), 'bulk');
+    };
+    const selC = convBase[ci];
+    const sel = selC ? Object.assign({}, selC, { handler: handlerOf(ci), ini: selC.name.split(' ').map((w) => w[0]).join('').slice(0, 2), msgs: selC.msgs.map((m) => Object.assign({ text: m[1] }, msgStyle[m[0]])).concat((S.sent[K(ci)] || []).map((t) => Object.assign({ text: t }, msgStyle.me))) }) : { ini: '', name: '', ch: '', handler: '', msgs: [], summary: '', sentiment: '', next: '' };
+    const afterHandled = (msg) => {
+      const rest = waitList.filter((i) => i !== ci);
+      if (S.fromQueue) { this.setState({ drawer: rest.length ? 'queue' : 'queue' }); }
+      this.flash(msg);
+    };
+    const sendReply = () => {
+      if (!S.reply.trim()) { this.flash('Write a reply first'); return; }
+      const sent = Object.assign({}, S.sent); sent[K(ci)] = (sent[K(ci)] || []).concat([S.reply.trim()]);
+      const res = Object.assign({}, S.resolved); if (convBase[ci] && convBase[ci].waiting) res[K(ci)] = true;
+      this.setState({ sent: sent, resolved: res, reply: '' });
+      afterHandled('Reply sent to ' + sel.name);
+    };
+    const resolveConv = () => { const r = Object.assign({}, S.resolved); r[K(ci)] = true; this.setState({ resolved: r }); afterHandled('Conversation marked as resolved'); };
+    const mates = isActive ? ['Sana', 'Bilal', 'Hira'] : (isGrow ? [team0Name()] : []);
+    function team0Name() { return S.myTeam.length ? S.myTeam[0].name.split('@')[0] : 'Sana'; }
+    const assignChips = mates.map((m) => { const on = S.assigned[K(ci)] === m; return { name: m, bc: on ? '#1A62F2' : '#E5E7EB', bg: on ? '#F5F8FF' : '#fff', pick: () => { const a = Object.assign({}, S.assigned); a[K(ci)] = m; this.setState({ assigned: a }); this.flash('Assigned to ' + m); } }; });
+    const anyChannel = connectedIds.length > 0;
+
     // ---------- active home ----------
     const insights = {
       sizes: { title: 'Teach your AI agent about sizes', body: '2 customers asked which size to pick, and the agent passed both to you.', evidence: ['2 handoffs about sizes since Tuesday', 'Size guide found at acme.com/sizes', 'Similar stores see this question often as they grow'], draft: 'Our clothes run true to size. You can check the size guide at acme.com/sizes, or tell me your usual size and I’ll suggest one.', hasDraft: true, effect: 'The AI agent answers size questions itself and only hands over if the customer still isn’t sure.', applyText: 'Add answer to AI agent', applied: 'Answer added', toast: 'Your AI agent now answers size questions', logText: 'Added a size guide answer to Acme Assistant' },
       bf: { title: 'Move the rest of Black Friday to WhatsApp', body: 'WhatsApp is getting twice the clicks of SMS for this campaign. 8,400 messages are still queued for SMS.', evidence: ['WhatsApp click rate 11.2%, SMS 5.1%', '8,400 messages still waiting to send on SMS', 'All 8,400 contacts also have WhatsApp'], effect: 'Remaining messages go out on WhatsApp first. Anyone who doesn’t receive it within 1 hour gets the SMS. About 350 more clicks expected.', applyText: 'Switch to WhatsApp first', applied: 'Switched to WhatsApp', toast: 'Black Friday will now send on WhatsApp first', logText: 'Moved 8,400 Black Friday messages from SMS to WhatsApp' },
       agent: { title: 'Teach your AI agent about order tracking', body: '34 customers asked how to track their order this week and the agent had to hand them to your team.', evidence: ['34 handoffs about order tracking in 7 days', 'Each one took your team about 3 minutes', 'Answer found on acme.com/shipping'], draft: 'You can track your order at acme.com/track with your order number. Orders in Karachi arrive in 1–2 working days, and everywhere else in 2–4 days. Want me to check one for you?', hasDraft: true, effect: 'The AI agent answers these questions itself. Your team saves about 1.5 hours a week.', applyText: 'Add answer to AI agent', applied: 'Answer added', toast: 'Your AI agent now answers order tracking questions', logText: 'Added an order tracking answer to Acme Assistant' }
     };
-    const waitingGrow = [0, 1, 2].filter((i) => !S.resolved['grow' + i]).length;
     const prGrow = [
-      { id: 'gwait', label: 'Waiting', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: waitingGrow + (waitingGrow === 1 ? ' customer is' : ' customers are') + ' waiting for a reply', body: 'The AI agent wasn’t sure how to answer these, so it passed them to you.', cta: 'Reply now', btnClass: 'bp', act: () => openConv(firstWaiting()), hide: waitingGrow === 0 },
+      { id: 'gwait', label: waitCount ? 'Waiting' : 'All caught up', labelColor: waitCount ? '#B42318' : '#067647', dot: waitCount ? '#D92D20' : '#17B26A', border: waitCount ? '#FECDCA' : '#ABEFC6', bg: waitCount ? '#FFFBFA' : '#F6FEF9', title: waitCount ? waitCount + (waitCount === 1 ? ' customer is' : ' customers are') + ' waiting for a reply' : 'No customers are waiting', body: waitCount ? 'The AI agent wasn’t sure how to answer these. Longest wait: ' + fmtMins(longest) + '.' : 'Nice work. New chats that need you will show up here.', cta: 'View waiting chats', btnClass: 'bp', act: openQueue, noCta: !waitCount },
       { id: 'sizes', label: 'Improve AI agent', labelColor: '#B54708', dot: '#F79009', border: '#E5E7EB', bg: '#fff', title: '2 size questions went to you instead of the AI agent', body: 'Orbit AI drafted an answer from your size guide.', cta: 'Review answer', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'sizes' }), canDismiss: true },
       { id: 'firstcamp', label: 'Next step', labelColor: '#1A4FC4', dot: '#1A62F2', border: '#E5E7EB', bg: '#fff', title: 'Your 212 contacts haven’t heard from you yet', body: 'Orbit AI drafted a welcome offer for them. Most stores send one in their first week.', cta: 'Create campaign', btnClass: 'bs', act: () => openCampaign(), canDismiss: true, hide: S.myCamps.length > 0 }
     ];
     const pr = [
-      { id: 'wait', label: 'Urgent', labelColor: '#B42318', dot: '#D92D20', border: '#FECDCA', bg: '#FFFBFA', title: '12 customers have waited more than 1 hour', body: 'Most are WhatsApp questions about delayed orders. 2 agents are online.', cta: 'Open waiting chats', btnClass: 'bp', act: () => openConv(firstWaiting()) },
+      { id: 'wait', label: waitCount ? 'Urgent' : 'All caught up', labelColor: waitCount ? '#B42318' : '#067647', dot: waitCount ? '#D92D20' : '#17B26A', border: waitCount ? '#FECDCA' : '#ABEFC6', bg: waitCount ? '#FFFBFA' : '#F6FEF9', title: waitCount ? waitCount + (waitCount === 1 ? ' customer is' : ' customers are') + ' waiting for a reply' : 'No customers are waiting', body: waitCount ? 'Longest wait: ' + fmtMins(longest) + '. Orbit AI sorted them by urgency, and ' + simpleIdx.length + ' have replies ready.' : 'Nice work. New chats that need you will show up here.', cta: 'View waiting chats', btnClass: 'bp', act: openQueue, noCta: !waitCount },
       { id: 'bf', label: 'Opportunity', labelColor: '#1A4FC4', dot: '#1A62F2', border: '#E5E7EB', bg: '#fff', title: 'Black Friday clicks are 2× higher on WhatsApp', body: 'Send the remaining 8,400 messages on WhatsApp first, with SMS as backup.', cta: 'Review change', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'bf' }), canDismiss: true },
       { id: 'agent', label: 'Improve AI agent', labelColor: '#B54708', dot: '#F79009', border: '#E5E7EB', bg: '#fff', title: '34 order-tracking questions went to your team', body: 'Orbit AI drafted an answer from your shipping page.', cta: 'Review answer', btnClass: 'bs', act: () => set({ drawer: 'insight', drawerId: 'agent' }), canDismiss: true }
     ];
-    const openConv = (i) => set({ drawer: 'conv', convSel: i, reply: '' });
-    const waitingIdx = () => convBase.map((c, i) => i).filter((i) => convBase[i].waiting && !S.resolved[S.mode + i]);
-    const firstWaiting = () => (waitingIdx()[0] !== undefined ? waitingIdx()[0] : 0);
     const dismissCard = (id) => () => {
       const d = Object.assign({}, S.dismissed); d[id] = true;
       this.setState({ dismissed: d, drawer: null });
       this.flash('Hidden for now. Orbit AI will bring it back if it gets more urgent.', 'dismiss:' + id);
     };
     const prAll = (isGrow ? prGrow : pr).filter((p) => !p.hide);
-    const priorities = prAll.filter((p) => !S.dismissed[p.id]).map((p) => { const ap = !!S.applied[p.id]; return Object.assign({}, p, { applied: ap, notApplied: !ap, canDismiss: !!p.canDismiss && !ap, appliedText: ap && insights[p.id] ? insights[p.id].applied : '', dismiss: dismissCard(p.id), undo: () => this.doUndo('ins:' + p.id) }); });
+    const priorities = prAll.filter((p) => !S.dismissed[p.id]).map((p) => { const ap = !!S.applied[p.id]; return Object.assign({}, p, { applied: ap, notApplied: !ap && !p.noCta, canDismiss: !!p.canDismiss && !ap, appliedText: ap && insights[p.id] ? insights[p.id].applied : '', dismiss: dismissCard(p.id), undo: () => this.doUndo('ins:' + p.id) }); });
     const hiddenCount = prAll.filter((p) => S.dismissed[p.id]).length;
     const kpisGrow = [
       { label: 'Conversations', value: '14', delta: 'Since Tuesday', note: 'when WhatsApp went live', dc: '#374151' },
@@ -1386,50 +1526,6 @@ class Component extends DCLogic {
       { text: 'Email bounce rate rose to 4.1%', time: '2 h', dot: '#F79009' }
     ];
 
-    // ---------- inbox ----------
-    const msgStyle = { c: { align: 'flex-start', bg: '#fff', fg: '#111827', who: 'Customer' }, ai: { align: 'flex-end', bg: '#EEF3FE', fg: '#1A3F99', who: 'AI agent' }, me: { align: 'flex-end', bg: '#1A62F2', fg: '#fff', who: 'You' } };
-    const convSample = [
-      { name: 'Ayesha Raza', ch: 'WhatsApp', time: '1h 12m', waiting: true, handler: 'AI agent → handed to Sana', sentiment: 'Frustrated', summary: 'Order #4821 was placed 5 days ago and promised in 2. The courier shows it at the Lahore hub. Second late order for this customer.', next: 'Apologise, share the tracking link and offer free delivery on the next order.', suggestion: 'I’m really sorry for the wait, Ayesha. Your order #4821 is at our Lahore hub and will be delivered tomorrow. Here’s your tracking link: acme.com/track/4821. Your next delivery is on us.',
-        msgs: [['c', 'Hi, I ordered 5 days ago (#4821) and it still hasn’t arrived.'], ['ai', 'Sorry about the wait! Order #4821 is at the Lahore hub. I’m getting someone from the team to help.'], ['c', 'It said 2 day delivery. This is the second time.']] },
-      { name: 'Usman Tariq', ch: 'SMS', time: '1h 05m', waiting: true, handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking whether the blue puffer jacket is available in size L.', next: 'Check stock. Size L is back in stock on Dec 3.', suggestion: 'Hi Usman, size L is back in stock on December 3. Want me to reserve one for you?',
-        msgs: [['c', 'Do you have the blue puffer jacket in size L?'], ['ai', 'I couldn’t find size L in stock right now. I’ve asked the team to check.']] },
-      { name: 'Fatima Noor', ch: 'Email', time: '48m', waiting: false, handler: 'Bilal Khan', sentiment: 'Neutral', summary: 'Wants to return two items from order #4790. Within the 14-day return window.', next: 'Send the returns link and confirm free pickup.', suggestion: 'Hi Fatima, you can return both items here: acme.com/returns. We’ll pick them up for free within 2 days.',
-        msgs: [['c', 'I’d like to return two items from order #4790. How do I do that?']] },
-      { name: 'Ali Hassan', ch: 'WhatsApp', time: '12m', waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Promo code issue. The AI agent explained codes are case-sensitive. Solved.', next: 'No action needed.', suggestion: 'Glad that worked, Ali! Enjoy your order.',
-        msgs: [['c', 'My promo code isn’t working'], ['ai', 'Codes are case-sensitive. Try WELCOME10 in capitals.'], ['c', 'Thanks, that solved it!']] },
-      { name: 'Zainab Iqbal', ch: 'WhatsApp', time: '5m', waiting: false, handler: 'AI agent', sentiment: 'Neutral', summary: 'Wants to change the delivery address on an order. The AI agent is collecting details.', next: 'Let the AI agent finish. It will update the address automatically.', suggestion: 'Hi Zainab, I’ve updated your address. You’ll get a confirmation shortly.',
-        msgs: [['c', 'Can I change my delivery address?'], ['ai', 'Yes! Please share the new address and your order number.']] }
-    ];
-    const testConvs = S.testConv ? [{ name: 'Test customer', ch: connectedIds.length ? CH[connectedIds[0]].name : 'WhatsApp', time: 'now', waiting: false, handler: S.myAgents.length ? 'Answered by ' + S.myAgents[0].name : 'Unassigned', sentiment: 'Neutral', summary: 'A test message: the customer asks whether you deliver to Lahore.', next: S.myAgents.length ? 'Your AI agent answered. Nothing to do.' : 'Reply yourself, or create an AI agent to answer questions like this automatically.', suggestion: 'Yes, we deliver to Lahore in 2–3 working days.',
-      msgs: S.myAgents.length ? [['c', 'Hi, do you deliver to Lahore?'], ['ai', 'Yes, we do! Orders to Lahore usually arrive in 2–3 working days.']] : [['c', 'Hi, do you deliver to Lahore?']] }] : [];
-    const convGrow = [
-      { name: 'Sara Khan', ch: 'WhatsApp', time: '18m', waiting: true, handler: 'Handed to you', sentiment: 'Neutral', summary: 'Asking which size to pick in the wool coat. She is usually a medium.', next: 'Suggest a medium and share the size guide. Then add a size answer to your AI agent.', suggestion: 'Hi Sara, the wool coat runs true to size, so a medium should fit well. Here’s our size guide: acme.com/sizes',
-        msgs: [['c', 'Hi! Which size should I get in the wool coat? I’m normally a medium.'], ['ai', 'Good question! Let me get someone from the team who can help with sizing.']] },
-      { name: 'Usman Tariq', ch: 'WhatsApp', time: '12m', waiting: true, handler: 'Handed to you', sentiment: 'Neutral', summary: 'Wants to know if the blue puffer jacket comes in size L.', next: 'Check stock. Size L is back on Dec 3.', suggestion: 'Hi Usman, size L is back in stock on December 3. Want me to reserve one for you?',
-        msgs: [['c', 'Do you have the blue puffer jacket in L?'], ['ai', 'I’m not sure about stock for size L. I’ve asked the team to check.']] },
-      { name: 'Fatima Noor', ch: 'Email', time: '6m', waiting: true, handler: 'Unassigned', sentiment: 'Neutral', summary: 'Asking whether she can pay cash on delivery.', next: 'Confirm cash on delivery is available across Pakistan.', suggestion: 'Hi Fatima, yes, cash on delivery is available everywhere in Pakistan.',
-        msgs: [['c', 'Can I pay cash on delivery?']] },
-      { name: 'Ali Hassan', ch: 'WhatsApp', time: '1h', waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Asked about delivery to Lahore. The AI agent answered. Solved.', next: 'No action needed.', suggestion: 'Glad I could help, Ali!',
-        msgs: [['c', 'Do you deliver to Lahore?'], ['ai', 'Yes! Orders to Lahore arrive in 2–3 working days.'], ['c', 'Great, thanks']] },
-      { name: 'Zainab Iqbal', ch: 'WhatsApp', time: '2h', waiting: false, handler: 'Solved by AI agent', sentiment: 'Happy', summary: 'Asked about return policy. Solved by the AI agent.', next: 'No action needed.', suggestion: 'You’re welcome, Zainab!',
-        msgs: [['c', 'What is your return policy?'], ['ai', 'You can return items within 14 days, and we pick them up for free.']] }
-    ];
-    const convBase = isActive ? convSample : (isGrow ? convGrow : testConvs);
-    const ci = Math.min(S.convSel, Math.max(convBase.length - 1, 0));
-    const convs = convBase.map((c, i) => {
-      const done = !!S.resolved[S.mode + i];
-      return Object.assign({}, c, { preview: (S.sent[S.mode + i] || []).length ? 'You: ' + S.sent[S.mode + i].slice(-1)[0] : c.msgs[c.msgs.length - 1][1], time: done ? 'Resolved' : c.time, timeColor: done ? '#067647' : (c.waiting ? '#B42318' : '#6B7280'), bg: i === ci ? '#F5F8FF' : '#fff', bl: i === ci ? '#1A62F2' : 'transparent', pick: () => set({ convSel: i, reply: '' }), ini: c.name.split(' ').map((w) => w[0]).join('').slice(0, 2), openConv: () => openConv(i) });
-    });
-    const selC = convBase[ci];
-    const sel = selC ? Object.assign({}, selC, { ini: selC.name.split(' ').map((w) => w[0]).join('').slice(0, 2), msgs: selC.msgs.map((m) => Object.assign({ text: m[1] }, msgStyle[m[0]])).concat((S.sent[S.mode + ci] || []).map((t) => Object.assign({ text: t }, msgStyle.me))) }) : { ini: '', name: '', ch: '', handler: '', msgs: [], summary: '', sentiment: '', next: '' };
-    const sendReply = () => {
-      if (!S.reply.trim()) { this.flash('Write a reply first'); return; }
-      const key = S.mode + ci; const sent = Object.assign({}, S.sent); sent[key] = (sent[key] || []).concat([S.reply.trim()]);
-      this.setState({ sent: sent, reply: '' }); this.flash('Reply sent to ' + sel.name);
-    };
-    const resolveConv = () => { const r = Object.assign({}, S.resolved); r[S.mode + ci] = true; this.setState({ resolved: r }); this.flash('Conversation marked as resolved'); };
-    const anyChannel = connectedIds.length > 0;
-
     // ---------- generic pages ----------
     const G = {
       teamschat: { t: 'Teams chat', d: 'Chat with your team and share customer conversations internally.', empty: 'Team chat starts once you invite people to your workspace.', a: '3 channels · 12 unread messages' },
@@ -1452,7 +1548,7 @@ class Component extends DCLogic {
       { q: 'When will I see trends and reports?', a: 'Charts appear after 7 days of conversations, so in about 2 days. Team performance appears once your team has replied to 20 chats. Home adds them automatically.' }
     ];
     const prompts = isGrow ? promptsGrow : isActive ? [
-      { q: 'Summarise today for me', a: '12 chats have waited over an hour, so start there. Black Friday is 62% sent and doing well on WhatsApp. Email bounces are rising, so check your list before the December newsletter.', action: 'Open waiting chats', go: 'inbox' },
+      { q: 'Summarise today for me', a: 'Customers are waiting for replies, so start there. Two are urgent: a late order and a double charge. Black Friday is 62% sent and doing well on WhatsApp. Email bounces are rising, so check your list before the December newsletter.', action: 'View waiting chats', go: 'inbox' },
       { q: 'Why did response time improve?', a: 'Your AI agent solved 46% of conversations on its own, up 5 points, so fewer chats were waiting for the team. Sana and Hira also replied faster than last week.' },
       { q: 'Which campaign did best?', a: 'Abandoned cart reminder has the highest click rate at 12.1%. Of the one-off campaigns, 11.11 Flash sale did best with 9.7% clicks and 344 orders.', action: 'See its results', camp: 'cart' },
       { q: 'How do I fix the email bounces?', a: '212 addresses in your list look invalid. Orbit can remove them before the December newsletter goes out on Dec 2.' }
@@ -1464,7 +1560,7 @@ class Component extends DCLogic {
     ];
     const askPrompts = prompts.map((p, i) => { const on = S.askSel === i && S.drawer === 'ask'; return { q: p.q, bc: on ? '#1A62F2' : '#E5E7EB', bg: on ? '#F5F8FF' : '#fff', fg: on ? '#1A4FC4' : '#374151', pick: () => set({ drawer: 'ask', askSel: i }) }; });
     const ap = prompts[S.askSel];
-    const askAction = () => { if (!ap) return; if (ap.modal === 'campaign') { openCampaign(); return; } if (ap.camp) { set({ drawer: 'campaign', drawerId: ap.camp }); return; } if (ap.go === 'inbox') { openConv(firstWaiting()); return; } if (ap.ch) { set({ drawer: null, modal: 'channel', step: 2, chType: ap.ch, chValue: '' }); } else if (ap.go) { set({ drawer: null, page: ap.go }); } };
+    const askAction = () => { if (!ap) return; if (ap.modal === 'campaign') { openCampaign(); return; } if (ap.camp) { set({ drawer: 'campaign', drawerId: ap.camp }); return; } if (ap.go === 'inbox') { openQueue(); return; } if (ap.ch) { set({ drawer: null, modal: 'channel', step: 2, chType: ap.ch, chValue: '' }); } else if (ap.go) { set({ drawer: null, page: ap.go }); } };
 
     // ---------- notifications ----------
     const notifsGrow = [
@@ -1492,7 +1588,7 @@ class Component extends DCLogic {
       funnel: (cdRaw.funnel || []).map((f) => ({ label: f[0], value: f[1], pct: f[2] })),
       emptyNote: cdRaw.status === 'draft' ? 'This campaign sends once its channel is connected.' : (cdRaw.status === 'scheduled' ? 'Results appear here once it starts sending.' : 'Deliveries and clicks will appear in a few minutes.'),
       ai: cdRaw.ai || '' });
-    const drawerTitle = { insight: 'Recommendation', campaign: cdRaw.name, notif: 'Notifications', ask: 'Ask Orbit AI', log: 'What Orbit AI did', conv: sel.name }[D] || '';
+    const drawerTitle = { insight: 'Recommendation', campaign: cdRaw.name, notif: 'Notifications', ask: 'Ask Orbit AI', log: 'What Orbit AI did', conv: sel.name, queue: 'Waiting chats', bulk: 'Review AI replies' }[D] || '';
 
     // ---------- AI log ----------
     const seedLog = isActive ? [
@@ -1533,10 +1629,14 @@ class Component extends DCLogic {
       setActive: () => set({ mode: 'active', page: 'home', drawer: null, modal: null, convSel: 0, campTab: 'active' }),
       resetDemo: () => { this.setState(this.initial()); },
       openAsk: () => set({ drawer: 'ask', askSel: -1 }), openNotif: () => set({ drawer: 'notif' }),
-      hasBell: notifs.length > 0, inboxBadge: (isActive || isGrow) && (isActive || waitingGrow > 0), inboxBadgeText: isActive ? '12' : String(waitingGrow),
+      hasBell: notifs.length > 0, inboxBadge: (isActive || isGrow) && waitCount > 0, inboxBadgeText: String(waitCount),
       canSimApprove: isNew && S.chans.whatsapp === 'pending', simApprove: simApprove,
-      openLog: () => set({ drawer: 'log' }), dConv: S.drawer === 'conv',
-      hasNextWaiting: waitingIdx().filter((i) => i !== ci).length > 0, openNextWaiting: () => openConv(waitingIdx().filter((i) => i !== ci)[0]), dLog: S.drawer === 'log', aiLog: aiLog, logEmpty: aiLog.length === 0, logCount: aiLog.length,
+      openLog: () => set({ drawer: 'log' }), dConv: S.drawer === 'conv', dQueue: S.drawer === 'queue', dBulk: S.drawer === 'bulk', queue: queue, queueEmpty: waitCount === 0, queueHas: waitCount > 0, queueCount: waitCount,
+      queueSub: waitCount ? 'Sorted by Orbit AI: most urgent first. Longest wait ' + fmtMins(longest) + '.' : '',
+      hasSimple: simpleIdx.length > 0, simpleText: simpleIdx.length + (simpleIdx.length === 1 ? ' chat is a simple question' : ' chats are simple questions') + ' with a reply ready.', openBulk: () => set({ drawer: 'bulk', bulkSel: {} }),
+      bulkItems: bulkItems, sendBulk: sendBulk, bulkLabel: 'Send ' + bulkChosen.length + (bulkChosen.length === 1 ? ' reply' : ' replies'), backToQueue: openQueue, showBack: !!S.fromQueue && S.drawer === 'conv',
+      assignChips: assignChips, hasMates: mates.length > 0, openInInbox: () => this.flash('The full Inbox isn’t part of this prototype'),
+      hasNextWaiting: waitList.filter((i) => i !== ci).length > 0, openNextWaiting: () => openConv(waitList.filter((i) => i !== ci)[0], S.fromQueue), dLog: S.drawer === 'log', aiLog: aiLog, logEmpty: aiLog.length === 0, logCount: aiLog.length,
       toastHasUndo: !!S.toastUndo, toastUndo: () => { if (S.toastUndo) this.doUndo(S.toastUndo); },
       hasHidden: hiddenCount > 0, hiddenText: hiddenCount + ' hidden · Show', showHidden: () => set({ dismissed: {} }), noPriorities: priorities.length === 0,
       kpiCols: isGrow ? 3 : 5, homeHello: isGrow ? 'Good morning, Ahmed' : 'Good afternoon, Ahmed',
@@ -1579,7 +1679,7 @@ class Component extends DCLogic {
       inboxNoChannel: isNew && !anyChannel, inboxWaiting: isNew && anyChannel && !S.testConv, inboxHas: isActive || isGrow || S.testConv,
       firstChannelName: anyChannel ? CH[connectedIds[0]].name : '',
       simulateMsg: () => { this.setState({ testConv: true, convSel: 0 }); this.flash('A test customer sent you a message'); },
-      convs: convs, sel: sel, convCountText: isActive ? '12 waiting · 38 open' : (isGrow ? waitingGrow + ' waiting · 5 today' : '1 open'),
+      convs: convs, sel: sel, convCountText: isActive ? waitCount + ' waiting · 38 open' : (isGrow ? waitCount + ' waiting · 5 today' : '1 open'),
       reply: S.reply, onReply: (e) => set({ reply: e.target.value }), useSuggestion: () => set({ reply: sel.suggestion || '' }), sendReply: sendReply, resolveConv: resolveConv,
 
       team: team, openInvite: openInvite, teamSolo: !isActive,
