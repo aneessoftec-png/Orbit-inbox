@@ -1777,7 +1777,7 @@ class Component extends DCLogic {
     const teamSample = [
       { name: 'Sana Malik', role: 'Admin', status: 'Online', dot: '#17B26A', conv: '128', frt: '1m 52s', csat: '4.8', ini: 'SM' },
       { name: 'Bilal Khan', role: 'Agent', status: 'Online', dot: '#17B26A', conv: '96', frt: '2m 30s', csat: '4.6', ini: 'BK' },
-      { name: 'Hira Anees', role: 'Agent', status: 'Away', dot: '#F79009', conv: '74', frt: '2m 05s', csat: '4.7', ini: 'HA' },
+      { name: 'Hira Ahmed', role: 'Agent', status: 'Away', dot: '#F79009', conv: '74', frt: '2m 05s', csat: '4.7', ini: 'HA' },
       { name: 'Omar Farooq', role: 'Supervisor', status: 'Online', dot: '#17B26A', conv: '41', frt: '3m 10s', csat: '4.5', ini: 'OF' }
     ];
     const me = { name: 'Anees (you)', role: 'Owner', status: 'Online', dot: '#17B26A', conv: '—', frt: '—', csat: '—', ini: 'AH' };
@@ -1837,7 +1837,7 @@ class Component extends DCLogic {
     const notifsBase = isGrow ? notifsGrow : isActive ? [
       { title: 'WhatsApp template “Winter promo” was rejected', body: 'Meta flagged the discount wording. Orby suggested a rewrite that usually gets approved.', time: '25 min', dot: '#D92D20' },
       { title: 'Email bounce rate is rising', body: '4.1% this week, up from 1.8%. 212 addresses look invalid.', time: '2 h', dot: '#F79009' },
-      { title: 'Hira Anees joined your team', body: 'She’s set up as an Agent.', time: 'Yesterday', dot: '#9CA3AF' },
+      { title: 'Hira Ahmed joined your team', body: 'She’s set up as an Agent.', time: 'Yesterday', dot: '#9CA3AF' },
       { title: 'November invoice is ready', body: '$842.30 for messages and numbers.', time: 'Yesterday', dot: '#9CA3AF' }
     ] : (status('whatsapp') === 'pending' ? [{ title: 'WhatsApp sent to Meta for approval', body: 'Usually takes 1–2 days. We’ll let you know here as soon as it’s approved.', time: 'Just now', dot: '#F79009' }] : []);
     const notifs = (isNew ? S.extraNotifs : []).concat(notifsBase);
