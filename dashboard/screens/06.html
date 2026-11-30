@@ -1,0 +1,387 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#111827;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+p,h1,h2,h3,h4{margin:0}
+a{color:#1A55D6}a:hover{color:#1442A8}
+.ib{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:#374151;position:relative}
+.ib:hover{background:#F3F4F6}
+.gs{width:248px;flex-shrink:0;border-right:1px solid #E5E7EB;display:flex;flex-direction:column;background:#FAFBFC}
+.gs-sc{flex:1;min-height:0;overflow-y:auto;padding:2px 8px 10px;scrollbar-width:thin}
+.gs-l{font-size:10.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#6B7280;padding:12px 10px 4px}
+.gs-i{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 6px 0 8px;border-radius:9px;font-size:13px;color:#1F2937;text-align:left}
+.gs-i svg{color:#374151;flex-shrink:0}
+.gs-i:hover{background:#F1F3F7}
+.gs-i.on{background:#E7EBFD;color:#2D3FC0;font-weight:500}.gs-i.on svg{color:#2D3FC0}
+.gs-off{cursor:default}.gs-off:hover{background:none}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:14px}
+.btn{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap}
+.bp{background:#1A62F2;color:#fff}.bp:hover{background:#1553D4}
+.bs{background:#fff;border:1px solid #D0D5DD;box-shadow:0 1px 2px rgba(16,24,40,.05)}.bs:hover{background:#F9FAFB}
+.bg{color:#4B5563}.bg:hover{color:#111827;background:#F3F4F6}
+.lnk{font-size:12.5px;font-weight:500;color:#1A55D6}.lnk:hover{color:#1442A8}
+.pill{height:22px;display:inline-flex;align-items:center;gap:5px;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.h2{font-size:14.5px;font-weight:600}
+.mut{font-size:12.5px;color:#6B7280}
+.row:hover{background:#FAFBFC}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:10px;text-align:left}
+.chip{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:15px;font-size:12.5px;white-space:nowrap}
+.tile{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;letter-spacing:.02em;flex-shrink:0}
+.fld{width:100%;height:40px;padding:0 12px;border:1px solid #D0D5DD;border-radius:9px;background:#fff;font-size:13.5px;outline:0}
+.fld:focus{border-color:#1A62F2;box-shadow:0 0 0 3px #E3ECFE}
+.lbl{font-size:13px;font-weight:500;display:block;margin-bottom:6px}
+.goal:hover{border-color:#B2C7F7}
+</style>
+
+<style>html,body{height:100%}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1A62F2;outline-offset:1px}</style>
+<title>06 New user — Import contacts, Orby mapped columns (dialog)</title><style>body{margin:0;background:#fff}</style></head><body><section class="screen" id="06-New-user-Import-contacts-Orby-mapped-columns-dialog-" data-name="06 New user — Import contacts, Orby mapped columns (dialog)" style="width:1600px;margin:0"><div style="width:1600px;height:960px;display:flex;flex-direction:column;background:#fff;overflow:hidden;position:relative">
+
+<div style="flex:1;min-height:0;display:flex">
+
+<aside class="gs" aria-label="Main navigation">
+<div style="height:48px;display:flex;align-items:center;padding:0 20px;flex-shrink:0"><img src="data:image/png;base64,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" alt="Orbit" style="height:22px;width:auto;display:block"></div>
+<nav class="gs-sc">
+<button class="gs-i on" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span></button>
+<div class="gs-l">Communicate</div>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"></path></svg><span>Inbox</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg><span>Team Chat</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Channels</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span>Voice</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Interactions</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"></path></svg><span>Numbers</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg><span>eSIM</span></button>
+<div class="gs-l">Automate</div>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg><span>Outbound</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"></rect><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"></path></svg><span>AI</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Verification</span></button>
+<div class="gs-l">Analyze</div>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M16 14.2a5 5 0 0 1 5.5 4.8"></path></svg><span>Audience</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg><span>Insights</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Workforce</span></button>
+<div class="gs-l">Admin</div>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg><span>Help &amp; Support</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Feedback</span></button>
+<button class="gs-i gs-off" aria-disabled="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg><span>What’s New</span><span style="margin-left:auto;font-size:10px;font-weight:600;color:#374151;background:#F2F4F7;border-radius:6px;padding:1px 6px">NEW</span></button>
+</nav>
+<div style="margin:6px 10px 12px;padding:10px;border:1px solid #E4E7EC;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:30px;height:30px;border-radius:50%;background:#1A62F2;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;position:relative">A<span style="position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;background:#17B26A"></span></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:600">Anees</span><span style="display:block;font-size:11.5px;color:#6B7280">Available</span></span>
+<span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">$20.00</span>
+</div>
+<div style="display:flex;padding:2px;background:#F2F4F7;border-radius:8px">
+<button style="flex:1;height:24px;border-radius:6px;font-size:12px;font-weight:500;background:#fff;color:#067647">Available</button>
+<button style="flex:1;height:24px;border-radius:6px;font-size:12px;font-weight:500;background:transparent;color:#6B7280">Away</button>
+</div>
+</div>
+</aside>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="height:48px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #E5E7EB;background:#fff">
+<button style="height:30px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:1.5px solid #111827;border-radius:8px;font-size:13.5px;font-weight:500;white-space:nowrap;flex-shrink:0;min-width:150px"><span style="width:20px;height:20px;border-radius:50%;background:#1A62F2;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">A</span>Anees</button>
+<label style="width:240px;height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;color:#6B7280"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="Global search" placeholder="Search..." style="border:0;outline:0;flex:1;min-width:0;background:none;font-size:13px" value=""><span style="font-size:11px;color:#4B5563;background:#F3F4F6;border-radius:4px;padding:1px 5px">⌘K</span></label>
+<div style="margin-left:auto;display:flex;align-items:center;gap:4px">
+<button class="btn bp" style="height:30px;padding:0 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New</button>
+<span style="height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:8px;background:#ECFDF3;border:1px solid #ABEFC6;color:#067647;font-size:12.5px;font-weight:500;margin-left:4px"><span style="width:7px;height:7px;border-radius:50%;background:#17B26A"></span>Live Mode</span>
+<span style="width:1px;height:20px;background:#E5E7EB;margin:0 6px"></span>
+<button style="height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>English</button>
+<button class="ib" aria-label="Ask Orby" style="color:#1A62F2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg></button>
+<button class="ib" aria-label="Notifications"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#D92D20;border:1.5px solid #fff"></span></button>
+<span style="width:30px;height:30px;border-radius:50%;background:#1A62F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-left:6px">A</span>
+</div>
+</header>
+<div style="height:34px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #E5E7EB;font-size:13px;color:#4B5563">
+<button aria-label="Home" style="display:flex;color:#4B5563"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></button>
+
+<span style="color:#111827;font-weight:500">Home</span>
+</div>
+
+<main style="flex:1;min-height:0;overflow-y:auto;background:#F7F8FA">
+
+
+
+
+
+
+<div style="max-width:980px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:flex-end;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6B7280">Monday, November 30, 2026</span>
+<h1 style="font-size:26px;font-weight:600;letter-spacing:-.02em">Good progress, Anees</h1>
+<p style="font-size:14.5px;color:#4B5563">2 steps left. Your verification is in review.</p>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border:1px solid #E5E7EB;border-radius:16px;background:#fff;font-size:12.5px;color:#374151;white-space:nowrap">
+<span>Goal: <strong style="font-weight:600;color:#111827">Support customers</strong></span>
+<button style="height:24px;padding:0 8px;border-radius:12px;background:#F3F5F8;font-size:12px;font-weight:500;color:#1A55D6">Change</button>
+</div>
+</div>
+
+
+
+<section class="card" aria-label="Account status" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden">
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #EEF0F3">
+<span class="mut" style="font-size:12px">Balance</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">$20.00</span><button class="btn bs" style="height:26px;padding:0 9px;font-size:12px">Top up</button></span>
+<span style="font-size:11.5px;color:#6B7280">Free starter credit</span>
+</div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #EEF0F3">
+<span class="mut" style="font-size:12px">Business verification</span>
+<span class="pill" style="align-self:flex-start;height:24px;background:#FFFAEB;color:#B54708"><span class="dot" style="background:#F79009"></span>In review</span>
+<span style="font-size:11.5px;color:#6B7280">Usually 1–2 working days</span>
+</div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #EEF0F3">
+<span class="mut" style="font-size:12px">Payment method</span>
+<span class="pill" style="align-self:flex-start;height:24px;background:#ECFDF3;color:#067647"><span class="dot" style="background:#17B26A"></span>Card ending 4242</span>
+<span style="font-size:11.5px;color:#6B7280">Auto top-up on</span>
+</div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:6px">
+<span class="mut" style="font-size:12px">Sending</span>
+<span class="pill" style="align-self:flex-start;height:24px;background:#F3F4F6;color:#374151"><span class="dot" style="background:#9CA3AF"></span>Test mode only</span>
+<span style="font-size:11.5px;color:#6B7280">Real messages unlock after verification</span>
+</div>
+</section>
+
+<section class="card" aria-label="Your setup plan" style="box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden">
+<div style="display:flex;align-items:center;gap:16px;padding:18px 22px 16px;border-bottom:1px solid #EEF0F3">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<h2 style="font-size:16px;font-weight:600">Getting started with Orbit</h2>
+<p style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#6B7280"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A62F2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Ordered by Orby for your goal. Required steps first.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+<span style="font-size:12.5px;color:#4B5563"><strong style="color:#111827;font-weight:600">4 of 6</strong> done</span>
+<span style="width:160px;height:6px;border-radius:3px;background:#EEF0F3;display:flex;overflow:hidden"><span style="width:67%;background:#17B26A"></span></span>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid #EEF0F3;background:#FCFCFD">
+<span style="width:22px;height:22px;border-radius:50%;background:#17B26A;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="font-size:13px;font-weight:500;color:#4B5563">Account basics</span>
+<span class="mut">Email verified, workspace created and named</span>
+</div>
+
+
+<div style="display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #EEF0F3">
+<span style="width:22px;height:22px;border-radius:50%;background:#FFFAEB;border:1.5px solid #F79009;color:#B54708;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="font-size:13.5px;font-weight:500;color:#4B5563">Verify your business</span>
+<span class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Submitted · in review, usually 1–2 working days</span>
+
+</div>
+
+
+
+
+
+
+<div style="display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #EEF0F3">
+<span style="width:22px;height:22px;border-radius:50%;background:#17B26A;border:1.5px solid #17B26A;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="font-size:13.5px;font-weight:500;color:#4B5563">Add a payment method</span>
+<span class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Card ending 4242 · auto top-up on</span>
+
+</div>
+
+
+
+
+
+
+<div style="display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #EEF0F3">
+<span style="width:22px;height:22px;border-radius:50%;background:#FFFAEB;border:1.5px solid #F79009;color:#B54708;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="font-size:13.5px;font-weight:500;color:#4B5563">Get a number or connect a channel</span>
+<span class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">WhatsApp (awaiting Meta approval)</span>
+<button class="lnk" style="margin-left:auto;white-space:nowrap">Add another</button>
+</div>
+
+
+
+
+
+
+<div style="display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #EEF0F3">
+<span style="width:22px;height:22px;border-radius:50%;background:#17B26A;border:1.5px solid #17B26A;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<span style="font-size:13.5px;font-weight:500;color:#4B5563">Send a test message to yourself</span>
+<span class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Delivered in 1.2 seconds</span>
+<button class="lnk" style="margin-left:auto;white-space:nowrap">Send another</button>
+</div>
+
+
+
+
+
+
+
+
+<div style="display:flex;gap:14px;padding:18px 22px 20px;border-bottom:1px solid #EEF0F3;background:#FBFCFE">
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid #1A62F2;color:#1A62F2;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">5</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><h3 style="font-size:14.5px;font-weight:600">Import contacts</h3><span class="mut">About 2 min</span><span style="margin-left:auto;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#1A4FC4">Next step</span></div>
+<p style="font-size:13px;line-height:1.55;color:#4B5563;max-width:660px"><strong style="font-weight:600;color:#374151">Why:</strong> Campaigns and journeys need someone to send to.</p>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid #D6E2FD;border-radius:10px;background:#F5F8FF;max-width:680px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A62F2;flex-shrink:0;margin-top:2px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+<span style="font-size:12.5px;line-height:1.5;color:#374151">Orby matches your columns, fixes phone number formats and merges duplicates for you.</span>
+</div>
+
+<div style="display:flex;gap:8px">
+<button class="btn bp">Import contacts</button>
+<button class="btn bg">Skip for now</button>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+<button class="row" style="display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #EEF0F3;width:100%;text-align:left">
+<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #C4C9D2;color:#6B7280;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">6</span>
+<span style="font-size:13.5px;font-weight:500">Choose what to build first</span>
+
+<span class="mut">A campaign, an AI agent or a teammate</span>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="margin-left:auto;color:#9CA3AF"><path d="M9 18l6-6-6-6"></path></svg>
+</button>
+
+
+<div style="display:flex;align-items:center;gap:10px;padding:12px 22px;font-size:12.5px;color:#4B5563">Stuck on a step?
+<button class="lnk" style="display:inline-flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Ask Orby</button>
+<span style="color:#D0D5DD">·</span>
+<button class="lnk">Contact support</button>
+</div>
+</section>
+
+<section aria-label="Quick actions" style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6B7280">Quick actions</span>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+
+<button class="card row" style="display:flex;align-items:center;gap:12px;padding:14px;text-align:left;border-radius:12px">
+<span class="tile" style="width:36px;height:36px;border-radius:10px;background:#EEF3FE;color:#1A4FC4">SMS</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13.5px;font-weight:600">Send message</span><span style="font-size:12px;color:#6B7280">Test to your own phone</span></span>
+</button>
+
+<button class="card row" style="display:flex;align-items:center;gap:12px;padding:14px;text-align:left;border-radius:12px">
+<span class="tile" style="width:36px;height:36px;border-radius:10px;background:#E7F8EE;color:#067647">CSV</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13.5px;font-weight:600">Import contacts</span><span style="font-size:12px;color:#6B7280">CSV, Excel or CRM</span></span>
+</button>
+
+<button class="card row" style="display:flex;align-items:center;gap:12px;padding:14px;text-align:left;border-radius:12px">
+<span class="tile" style="width:36px;height:36px;border-radius:10px;background:#FFF4E5;color:#B54708">CA</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13.5px;font-weight:600">Create campaign</span><span style="font-size:12px;color:#6B7280">Reach many at once</span></span>
+</button>
+
+<button class="card row" style="display:flex;align-items:center;gap:12px;padding:14px;text-align:left;border-radius:12px">
+<span class="tile" style="width:36px;height:36px;border-radius:10px;background:#F4EBFF;color:#6941C6">FL</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13.5px;font-weight:600">Build flow</span><span style="font-size:12px;color:#6B7280">Visual automation</span></span>
+</button>
+
+</div>
+</section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+
+</div>
+
+
+
+
+
+
+<div style="position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center">
+<button aria-label="Close dialog" style="position:absolute;inset:0;background:rgba(17,24,39,.45);cursor:default"></button>
+<div role="dialog" aria-modal="true" aria-label="Import contacts" style="position:relative;width:640px;max-height:880px;background:#fff;border-radius:16px;box-shadow:0 24px 48px rgba(16,24,40,.22);display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #EEF0F3">
+<div style="flex:1"><h2 style="font-size:16px;font-weight:600">Import contacts</h2><p class="mut" style="margin-top:2px">Step 2 of 2</p></div>
+<div style="display:flex;gap:4px"><span style="width:28px;height:4px;border-radius:2px;background:#1A62F2"></span><span style="width:28px;height:4px;border-radius:2px;background:#1A62F2"></span></div>
+<button class="ib" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:18px">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p style="display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.5;color:#374151;padding:10px 12px;border-radius:9px;background:#F5F8FF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1A62F2;flex-shrink:0;margin-top:2px"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Orby matched your columns, fixed 18 phone numbers to +92 format and merged 3 duplicates.</p>
+<div style="border:1px solid #EEF0F3;border-radius:10px;overflow:hidden">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 14px;font-size:11.5px;font-weight:500;color:#6B7280;background:#FCFCFD;border-bottom:1px solid #EEF0F3"><span>Column in your file</span><span>Orbit field</span><span>Example</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid #EEF0F3"><span>Full Name</span><span style="font-weight:500">Name</span><span style="color:#6B7280">Sara Khan</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid #EEF0F3"><span>Mobile</span><span style="font-weight:500">Phone</span><span style="color:#6B7280">+92 300 1234567</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid #EEF0F3"><span>E-mail</span><span style="font-weight:500">Email</span><span style="color:#6B7280">sara@gmail.com</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid #EEF0F3"><span>City</span><span style="font-weight:500">City</span><span style="color:#6B7280">Lahore</span></div>
+</div>
+<p class="mut">212 contacts ready to import. Everyone in the file said yes to messages from you, so they can receive campaigns.</p>
+
+
+
+
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid #EEF0F3;background:#FCFCFD">
+<button class="btn bg">Back</button>
+<span style="flex:1"></span>
+<button class="btn bs">Cancel</button>
+<button class="btn bp" style="opacity:1">Import 212 contacts</button>
+</div>
+</div>
+</div>
+
+
+
+
+
+</div></section></body></html>
