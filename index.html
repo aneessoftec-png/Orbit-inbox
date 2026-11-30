@@ -346,7 +346,7 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 .tpill{display:inline-flex;align-items:center;gap:4px;margin-left:auto;color:#1A4FC4;background:#EEF3FE;border-radius:10px;padding:0 7px}
 .aib.warnb{background:#FFFAEB;color:#93370D;border-bottom-color:#FEDF89}
 .warnp{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#93370D;background:#FFFAEB;border-radius:8px;padding:8px 10px}
-..tabs{display:flex;gap:12px;padding:0 14px;border-bottom:1px solid #E5E7EB;margin-top:10px;flex-shrink:0}
+.dtabs{display:flex;gap:14px;padding:0 16px;border-bottom:1px solid #E5E7EB;margin-top:10px;flex-shrink:0}
 .dtab{height:36px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:#4B5563;border-bottom:2px solid transparent;margin-bottom:-1px}
 .dtab.on{color:#111827;border-bottom-color:#1A62F2;font-weight:600}
 .dtab .n{font-size:10.5px;color:#6B7280;background:#F2F4F7;border-radius:8px;padding:0 5px}
@@ -1452,6 +1452,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   window.DCLogic = class extends React.Component {
     render() { var vals = this.renderVals(); return h(React.Fragment, null, kids(window.__TPL.childNodes, vals, 'r')); }
   };
+  window.__mountAt = function (el, Component, props) {
+    ReactDOM.createRoot(el).render(h(Component, props || {}));
+  };
   window.__mountDC = function (Component) {
     var root = ReactDOM.createRoot(document.getElementById('app'));
     root.render(h(Component, {}));
@@ -1730,12 +1733,12 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    if (window.__PRESET) { const st = this.preset(window.__PRESET); if (st) this.setState(st); return; }
+    const pre = (this.props && this.props.preset) || window.__PRESET; if (pre) { const st = this.preset(pre); if (st) this.setState(st); return; }
     try { const raw = window.sessionStorage.getItem(STORE); if (raw) { const d = JSON.parse(raw); this.setState(Object.assign({}, d, { menu: null, modal: null, toast: null, aiBusy: null, sendState: 'idle', connecting: null })); } } catch (e) {}
   }
   componentDidUpdate(pp, ps) {
     const s = this.state;
-    if (!window.__PRESET) try { const keep = Object.assign({}, s); delete keep.toast; delete keep.modal; delete keep.menu; window.sessionStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) {}
+    if (!window.__PRESET && !(this.props && this.props.preset)) try { const keep = Object.assign({}, s); delete keep.toast; delete keep.modal; delete keep.menu; window.sessionStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) {}
     const sel = s.convs.find(c => c.id === s.selId); const psel = ps.convs.find(c => c.id === ps.selId);
     if (this.tl && (s.selId !== ps.selId || (sel && psel && sel.msgs.length !== psel.msgs.length) || s.drawer !== ps.drawer)) this.tl.scrollTop = this.tl.scrollHeight;
     if (this.wantFocus && this.ta) { this.wantFocus = false; this.ta.focus(); const n = this.ta.value.length; try { this.ta.setSelectionRange(n, n); } catch (e) {} }
@@ -2395,6 +2398,7 @@ window.__mountDC(Component);
 <script>
 (function () {
   var stage = document.getElementById('stage'), wrap = document.getElementById('wrap');
+  if (!stage) return;
   function fit() {
     if (window.__NOFIT) { stage.style.transform = 'none'; wrap.style.height = 'auto'; return; }
     var s = Math.min(1, window.innerWidth / 1600);
