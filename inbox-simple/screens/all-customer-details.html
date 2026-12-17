@@ -495,6 +495,13 @@ a{color:#1A55D6}a:hover{color:#1442A8}
 .shd>div:nth-child(2){min-width:96px}
 .scv.snmini .sasg em{display:none}
 .scv.snmini .shd{gap:8px;padding:14px 14px}
+.salt{display:inline-flex;align-items:center;gap:2px;margin-left:8px;padding:1px 3px;border-radius:7px;background:#F4F0FF;color:#5925DC;font-size:11.5px;font-weight:500}
+.salt button{width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#5925DC}.salt button:hover{background:#E9E2FF}
+.salt span{padding:0 3px;font-variant-numeric:tabular-nums}
+.sacts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 20px 8px;flex-shrink:0}
+.sacts-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#7A889C;margin-right:2px}
+.sact{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:999px;border:1px solid #DCE2EA;background:#fff;font-size:12.5px;font-weight:500;color:#1F2F46}
+.sact svg{color:#5B6B82}.sact:hover{border-color:#9DB8FF;background:#F6F9FF;color:#175DFC}.sact:hover svg{color:#175DFC}
 .gs{width:272px;flex-shrink:0;border-right:1px solid #EDF0F4;display:flex;flex-direction:column;background:#fff;transition:width .15s}
 .gs-top{display:flex;align-items:center;gap:8px;padding:16px 12px 12px 18px;flex-shrink:0}
 .gs-tg{width:30px;height:30px;border-radius:8px;border:1px solid #E6E8EC;background:#fff;color:#5B6472;display:grid;place-items:center;margin-left:auto;cursor:pointer;flex:none;padding:0}
@@ -808,11 +815,12 @@ html,body{margin:0;background:#E9ECF1}
 
 
 <sc-if value="{{showComposer}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasActs}}" hint-placeholder-val="{{ false }}"><div class="sacts"><span class="sacts-l"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#7A889C"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>Suggested actions</span><sc-for list="{{acts}}" as="a"><button class="sact" onClick="{{a.pick}}"><sc-if value="{{a.isEsc}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></sc-if><sc-if value="{{a.isChk}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></sc-if><sc-if value="{{a.isPay}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17l-5-5 5-5"></path><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg></sc-if>{{a.label}}</button></sc-for></div></sc-if>
 <div class="scmp {{cmpCls}}">
 <sc-if value="{{waClosed}}" hint-placeholder-val="{{ false }}"><div class="aib warnb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B54708"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span>WhatsApp’s 24-hour window has closed. Meta requires an approved template to reopen it.</span><div class="rel" style="margin-left:auto"><button class="lnk" style="font-size:12px" onClick="{{toggleTpl}}">Choose template</button>
 <sc-if value="{{tplOpen}}" hint-placeholder-val="{{ false }}"><div class="menu dn r" style="width:320px"><div class="mh">Approved templates</div><sc-for list="{{templates}}" as="o"><button class="mi2" onClick="{{o.pick}}"><span style="min-width:0"><span class="mono" style="font-size:12px">{{o.name}}</span><span class="ds" style="white-space:normal">{{o.body}}</span></span></button></sc-for></div></sc-if></div></div></sc-if>
 <sc-if value="{{aiBusy}}" hint-placeholder-val="{{ false }}"><div class="sdrf"><span class="spin"></span><span class="shim">AI is rewriting the draft…</span></div></sc-if>
-<sc-if value="{{hasAiTag}}" hint-placeholder-val="{{ false }}"><div class="sdrf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#7A5AF8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg><span>{{aiTagText}}</span><button class="lnk3" style="margin-left:auto;color:#7A889C" onClick="{{discardAi}}">Clear</button></div></sc-if>
+<sc-if value="{{hasAiTag}}" hint-placeholder-val="{{ false }}"><div class="sdrf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#7A5AF8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg><span>{{aiTagText}}</span><sc-if value="{{hasAlts}}" hint-placeholder-val="{{ false }}"><span class="salt"><button aria-label="Previous suggestion" title="Previous suggestion" onClick="{{altPrev}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><span>{{altText}}</span><button aria-label="Next suggestion" title="Next suggestion" onClick="{{altNext}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></span></sc-if><button class="lnk3" style="margin-left:auto;color:#7A889C" onClick="{{discardAi}}">Clear</button></div></sc-if>
 <div class="rel">
 <textarea ref="{{taRef}}" aria-label="Message" placeholder="{{ph}}" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" disabled="{{draftDis}}"></textarea>
 <sc-if value="{{slashOpen}}" hint-placeholder-val="{{ false }}"><div class="menu up" style="left:10px;width:330px"><div class="mh">Macros · Enter to insert</div><sc-for list="{{slashList}}" as="o"><button class="mi2" onClick="{{o.pick}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg><span style="min-width:0"><span>{{o.name}}</span><span class="ds" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px">{{o.body}}</span></span></button></sc-for></div></sc-if>
@@ -1548,7 +1556,8 @@ function seedConvs() {
         { label: 'Confirm duplicate charge', type: 'insert', text: "Hi Sarah, thanks for your patience. I've confirmed that order #48213 was charged twice ($149.00 × 2). The duplicate payment is being refunded to your original card." },
         { label: 'Check refund status', type: 'check', title: 'Refund status: not started', body: 'Payment gateway shows two captures of $149.00 on Nov 26. Billing ticket TK-2291 is open with Maya R.' },
         { label: 'Share refund timeline', type: 'insert', text: "Refunds usually appear on your statement within 3–5 business days. I'll keep an eye on it and message you here as soon as it's processed." },
-        { label: 'Escalate to billing', type: 'escalate', team: 'Billing' }],
+        { label: 'Escalate to billing', type: 'escalate', team: 'Billing' },
+        { label: 'Refund $149.00', type: 'refund', amount: '$149.00', to: 'the card ending 4421' }],
       prev: [{ title: 'Delivery update request', meta: 'Email · Oct 12', detail: 'Asked for a delivery ETA on order #46102. Resolved by Omar K. in 2h.' }, { title: 'Promo code not applied', meta: 'WhatsApp · Aug 3', detail: 'Code WELCOME10 failed at checkout. Applied manually by Maya R.' }],
       notes: [{ text: 'Prefers WhatsApp over email. Call only after 5pm UK time.', by: 'Maya R.', date: 'Sep 18' }],
       activity: [{ text: 'Viewed the Billing FAQ', t: '10:00' }, { text: 'Opened refund email', t: 'Yesterday' }, { text: 'Placed order #48213 · $149.00', t: 'Nov 26' }],
@@ -1704,6 +1713,13 @@ function score(c) {
   return { s: s, r: r };
 }
 function needsYou(c) { return isActive(c) && !(c.ai && !c.handoff) && ((needsAttention(c) && (c.assignee === ME || !c.assignee)) || !!c.mention || !!(c.approval && c.approval.state === 'pending')); }
+function alts(c) {
+  if (!c || (c.approval && c.approval.state === 'pending')) return [];
+  const out = []; const add = t => { if (t && out.indexOf(t) < 0) out.push(t); };
+  add(c.draftAi); (c.sugg || []).filter(x => x.type === 'insert').forEach(x => add(x.text));
+  if (out.length === 1) add(retone(out[0], 'Professional', c));
+  return out.slice(0, 3);
+}
 function aiText(c) { if (!c) return ''; if (c.approval && c.approval.state === 'pending') return ''; const s = (c.sugg || []).find(x => x.type === 'insert'); return c.draftAi || (s ? s.text : ''); }
 function retone(text, tone, c) {
   const f = first(c.name); let b = text.replace(/^(hi|hello|dear)\s+[^,!\n]+[,!]?\s*/i, '').replace(/\n\n(best regards|kind regards|thanks),?[\s\S]*$/i, '').trim();
@@ -1741,13 +1757,14 @@ class Component extends DCLogic {
     const extra = {
       'needs-you': {}, 'mine-view': { view: 'mine', selId: 'c1' }, 'all-view': { view: 'all' }, 'snoozed-view': { view: 'snoozed', selId: 'c10' },
       'filter-menu': { menu: 'sfilter' }, 'tone-menu': { selId: 'c1', menu: 'stone' }, 'customer-panel-open': { drawer: true }, 'ask-orby-answer': { drawer: true, orbyQ: 'Has she asked for a refund before?', orbyA: 'No. This is Sofia’s first refund request. She has been on the Pro plan since July 2024 and has always paid on time. Her only past conversation was an upgrade in July, resolved the same day.' },
-      'agent-chip-menu': { view: 'ai', selId: 'c15', menu: 'assign' }, 'assign-ai-from-menu': { selId: 'c1', menu: 'assign' }, 'ai-draft-ready': { selId: 'c1' }
+      'agent-chip-menu': { view: 'ai', selId: 'c15', menu: 'assign' }, 'suggested-actions': { selId: 'c2' }, 'assign-ai-from-menu': { selId: 'c1', menu: 'assign' }, 'ai-draft-ready': { selId: 'c1' }
     };
     if (extra[p]) Object.assign(st, extra[p]);
+    if (p === 'reply-alternatives') { const c = st.convs.find(x => x.id === 'c1'); const t = alts(c)[1]; st.selId = 'c1'; st.alt = { c1: 1 }; st.drafts = { c1: { text: t, files: [], mode: 'reply', ai: true, auto: true } }; }
     return st;
   }
   preset0(p) {
-    if (['needs-you','mine-view','all-view','snoozed-view','filter-menu','tone-menu','customer-panel-open','ask-orby-answer','agent-chip-menu','assign-ai-from-menu','ai-draft-ready'].indexOf(p) >= 0) return this.fresh('active');
+    if (['reply-alternatives','suggested-actions','needs-you','mine-view','all-view','snoozed-view','filter-menu','tone-menu','customer-panel-open','ask-orby-answer','agent-chip-menu','assign-ai-from-menu','ai-draft-ready'].indexOf(p) >= 0) return this.fresh('active');
     const A = (patch) => Object.assign(this.fresh('active'), patch || {});
     const dr = (id, d) => { const o = {}; o[id] = Object.assign({ text: '', files: [], mode: 'reply', ai: false }, d); return o; };
     const c1 = seedConvs().find(c => c.id === 'c1');
@@ -1840,7 +1857,7 @@ class Component extends DCLogic {
     this.setState(Object.assign({ convs: convs, updated: 'Updated just now' }, extra || {}));
   }
   ev(c, text) { c.msgs.push(M('event', text, this.now())); }
-  draft(id) { const c = this.conv(id); const base = { text: '', files: [], mode: 'reply', ai: false, channel: c ? c.ch : '', from: c && c.ch === 'Email' ? EMAIL_FROM : NUMBERS[0], translate: !!(c && c.lang) }; if (c && !this.state.drafts[id] && isWaiting(c) && !(c.ai && !c.handoff) && aiText(c)) { base.text = aiText(c); base.ai = true; base.auto = true; } return Object.assign(base, this.state.drafts[id] || {}); }
+  draft(id) { const c = this.conv(id); const base = { text: '', files: [], mode: 'reply', ai: false, channel: c ? c.ch : '', from: c && c.ch === 'Email' ? EMAIL_FROM : NUMBERS[0], translate: !!(c && c.lang) }; if (c && !this.state.drafts[id] && isWaiting(c) && !(c.ai && !c.handoff) && aiText(c)) { base.text = alts(c)[0] || aiText(c); base.ai = true; base.auto = true; } return Object.assign(base, this.state.drafts[id] || {}); }
   setDraft(id, p) { const d = Object.assign({}, this.draft(id), p); const drafts = Object.assign({}, this.state.drafts); drafts[id] = d; this.setState({ drafts: drafts }); }
   insert(text, ai) {
     const id = this.state.selId; if (!id) return; const d = this.draft(id);
@@ -1973,6 +1990,7 @@ class Component extends DCLogic {
       this.t.send2 = setTimeout(() => this.setState({ sendState: 'idle' }), 1800);
     }, 800);
   }
+  pickAlt(id, i) { const c = this.conv(id); const a = alts(c); if (!a[i]) return; const alt = Object.assign({}, this.state.alt || {}); alt[id] = i; this.setState({ alt: alt }); this.setDraft(id, { text: a[i], ai: true, auto: true }); }
   setTone(t) {
     const id = this.state.selId; const c = this.conv(id); if (!c) return; const d = this.draft(id);
     const tone = Object.assign({}, this.state.tone); tone[id] = t;
@@ -2134,7 +2152,7 @@ class Component extends DCLogic {
   onDraftChange(id, v) {
     const d = this.draft(id);
     const sl = /(^|\s)\/(\w*)$/.exec(v); const mn = d.mode !== 'reply' ? /(^|\s)@([\w.]*)$/.exec(v) : null;
-    const p = { text: v }; if (d.ai && !v.trim()) p.ai = false;
+    const p = { text: v, auto: false }; if (d.ai && !v.trim()) p.ai = false;
     this.setDraft(id, p);
     this.setState({ menu: sl ? 'slash' : mn ? 'mention' : (this.state.menu === 'slash' || this.state.menu === 'mention' ? null : this.state.menu), slashQ: sl ? sl[2].toLowerCase() : '', mentionQ: mn ? mn[2].toLowerCase() : '' });
   }
@@ -2365,6 +2383,7 @@ class Component extends DCLogic {
     const sugg = sel && isActive(sel) ? sel.sugg.map(g => ({ label: g.label, cls: 'sg-' + g.type, isEsc: g.type === 'escalate', isChk: g.type === 'check', isIns: g.type === 'insert', pick: () => {
       if (g.type === 'insert') this.insert(g.text, true);
       else if (g.type === 'check') this.setState({ check: { title: g.title, body: g.body } });
+      else if (g.type === 'refund') { this.takeSnap(); this.upd(sel.id, n => { n.sugg = n.sugg.filter(x => x.type !== 'refund'); this.ev(n, 'Refund of ' + g.amount + ' issued to ' + g.to + ' by Anees'); }); this.toast('Refund of ' + g.amount + ' issued. Mention it in your reply.', { undo: true }); }
       else this.escalate(sel.id, g.team);
     } })) : [];
     const custTickets = sel ? sel.tickets.map(tid => { const t = s.tickets.find(x => x.id === tid) || { id: tid, subject: '', status: 'Open', team: '' }; return { id: t.id, subject: t.subject, meta: t.team + ' · ' + t.status, stCls: t.status === 'Solved' ? 'b-ok' : t.status === 'Escalated' ? 'b-warn' : 'b-open', status: t.status, open: () => this.openTicket(t.id) }; }) : [];
@@ -2545,6 +2564,8 @@ class Component extends DCLogic {
     const isAiOwner = !!sel && !!sel.ai && !sel.assignee && (!sel.handoff || !!(sel.approval && sel.approval.state === 'pending'));
     const d = sel ? this.draft(sel.id) : null; const curTone = sel ? (s.tone[sel.id] || (sel.aiAgent ? agentOf(sel.aiAgent).tone : 'Friendly')) : 'Friendly';
     const know = sel ? [sel.sum.history].concat(sel.prev && sel.prev.length ? [sel.prev.length + ' past conversation' + (sel.prev.length > 1 ? 's' : '') + ', all resolved'] : ['First conversation with us']).concat([(sel.lang ? 'Writes in ' + sel.lang + ' · replies are translated' : 'Prefers ' + (sel.pref || sel.ch)), 'Mood: ' + (sel.sentiment || 'neutral')]) : [];
+    const altArr = sel ? alts(sel) : []; const altIdx = sel && s.alt && s.alt[sel.id] != null ? s.alt[sel.id] : 0;
+    const acts = sel && isActive(sel) && v.canW && !(sel.ai && !sel.handoff) ? sel.sugg.filter(g => g.type !== 'insert').slice(0, 3).map(g => { const m = (v.sugg || []).find(x => x.label === g.label); return { label: g.label, isEsc: g.type === 'escalate', isChk: g.type === 'check', isPay: g.type === 'refund', pick: m ? m.pick : () => {} }; }) : [];
     return Object.assign(v, {
       snavCls: s.drawer && !!sel && s.nav === 'inbox' ? 'snmini' : '', sv: sv, listTitle: titles[s.view] || 'Inbox', srows: rows, sShowRows: wsActive && rows.length > 0,
       sortNote: s.view === 'closed' || s.view === 'snoozed' ? 'Newest first' : 'Sorted by AI · most urgent first', openAiInfo: () => this.setState({ modal: 'aiInfo' }),
@@ -2561,6 +2582,9 @@ class Component extends DCLogic {
       know: know.map(t => ({ text: t })), orbyQ: s.orbyQ, onOrby: e => this.setState({ orbyQ: e.target.value, orbyA: null }), orbyKey: e => { if (e.key === 'Enter') this.askOrby(); }, askOrby: () => this.askOrby(), hasOrbyA: !!s.orbyA, orbyA: s.orbyA || '',
       orbySugg: ['Has this customer asked for a refund before?', 'What should I do next?'].map(q => ({ q: q, pick: () => this.setState({ orbyQ: q }, () => this.askOrby()) })),
       showFromMenu: !!sel && v.isReplyMode,
+      altList: altArr, hasAlts: !!d && d.auto && altArr.length > 1 && d.mode === 'reply', altText: (altIdx + 1) + ' of ' + altArr.length,
+      altPrev: () => this.pickAlt(sel.id, (altIdx + altArr.length - 1) % altArr.length), altNext: () => this.pickAlt(sel.id, (altIdx + 1) % altArr.length),
+      acts: acts, hasActs: acts.length > 0,
       _x: (v.sel && sel ? (v.sel.first = first(sel.name)) : '')
     });
   }
